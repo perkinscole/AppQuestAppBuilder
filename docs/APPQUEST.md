@@ -66,7 +66,12 @@ Client code: `war/static/appquest/appquest.js` (the bar, Share dialog and
 network code) and `client/appquest/AqBridge.java` (the hooks into the GWT
 editor).
 
-## Branding
+## Branding and look
+
+The playful look (chunky buttons, violet top bar, Nunito and Titan One fonts)
+is `war/static/appquest/editor.css` for the editor and `aq.css` for the
+sign-in page and teacher dashboard. `editor.css` is layered on top of App
+Inventor's own stylesheets rather than editing them.
 
 The name and logo are changed in `OdeMessages.java` (English strings),
 `war/static/images/codi-logo*.svg`, `war/static/appquest/logo.svg` and the

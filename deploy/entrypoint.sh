@@ -25,16 +25,18 @@ set_ini jdbc.user "${DB_USER}"
 set_ini jdbc.password "${DB_PASSWORD}"
 set_ini appquest.signup.code "${APPQUEST_SIGNUP_CODE}"
 
-# The key that signs sign-in cookies lives on the data volume. If it were
-# regenerated on every start, everybody would be signed out by each restart.
-mkdir -p /data/authkey
+# The key that signs sign-in cookies lives on the data volume, so it survives
+# restarts (otherwise everybody would be signed out each time). It must stay
+# outside the webapps folder: Jetty serves any folder it finds there.
 rm -rf authkey
-ln -s /data/authkey authkey
 if [ ! -f /data/authkey/meta ]; then
-  java -jar starter.jar makeauthkey
+  (cd /data && java -jar /opt/appinventor/webapps/starter.jar makeauthkey)
 fi
+chmod -R go-rwx /data/authkey
+set_ini session.keyfile /data/authkey
 
-if [ "${APPQUEST_BUILDSERVER:-on}" = "off" ]; then
-  exec java -jar starter.jar nobuildserver
+if [ "${APPQUEST_BUILDSERVER:-on}" != "off" ]; then
+  java -Xmx1828m -cp "/opt/appinventor/buildserver/*" \
+    com.google.appinventor.buildserver.BuildServer --dexCacheDir /tmp/dxcache &
 fi
-exec java -jar starter.jar
+exec java -jar starter.jar nobuildserver

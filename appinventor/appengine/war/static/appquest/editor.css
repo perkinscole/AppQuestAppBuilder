@@ -1,0 +1,208 @@
+/* AppQuest look for the editor. Loaded after App Inventor's own styles and
+   layered on top of them, so upstream stylesheets stay untouched. */
+@font-face {
+  font-family: "Nunito";
+  src: url("nunito.woff2") format("woff2");
+  font-weight: 200 1000;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Titan One";
+  src: url("titan-one.woff2") format("woff2");
+  font-display: swap;
+}
+:root {
+  --aq-ink: #2b2550;
+  --aq-primary: #7b5cff;
+  --aq-primary-edge: #5a3fd0;
+  --aq-primary-tint: #ece7ff;
+  --aq-teal: #16c5c8;
+  --aq-teal-edge: #0e9da0;
+  --aq-accent: #ffc53d;
+  --aq-accent-edge: #e39a00;
+  --aq-danger: #f0466a;
+  --aq-danger-edge: #c22a4c;
+  --aq-display: "Titan One", "Nunito", sans-serif;
+}
+
+html body, html body .gwt-Label, html body .gwt-HTML, html body input, html body select,
+html body textarea, html body button, html body .gwt-MenuItem, html body .gwt-TreeItem,
+html body .ode-ProjectFieldLabel, html body .ode-ProjectHeaderLabel {
+  font-family: "Nunito", Poppins, Helvetica, Arial, sans-serif;
+}
+html body .dyslexic * { font-family: OpenDyslexic, "Nunito", sans-serif; }
+html body { font-weight: 600; }
+
+/* ---- top bar ---- */
+html body .ode-TopPanel {
+  background-color: var(--aq-primary);
+  border: 0;
+  border-radius: 0;
+  box-shadow: 0 5px 0 var(--aq-primary-edge);
+  margin-bottom: 11px;
+  min-height: 54px;
+  padding: 0 10px;
+  overflow: visible;
+}
+html body .ode-TopPanel .ode-Logo { margin: 0 0 0 4px; }
+html body .ode-TopPanelButton,
+html body .ode-TopPanel .ActionDropDown-Default,
+html body .ode-TopPanel .ActionDropDown-Options {
+  background-color: rgba(255, 255, 255, .16);
+  color: #fff;
+  font-weight: 800;
+  border: 0;
+  border-radius: 10px;
+  padding: 6px 12px;
+}
+html body .ode-TopPanelButton:hover,
+html body .ode-TopPanel .ActionDropDown-Default:hover,
+html body .ode-TopPanel .ActionDropDown-Options:hover {
+  background-color: rgba(255, 255, 255, .3);
+  color: #fff;
+}
+html body .ode-TopPanel .material-icons,
+html body .ode-TopPanel .ode-TopPanelButton i { color: #fff; }
+
+/* ---- chunky buttons ---- */
+html body .ode-ProjectListButton,
+html body .ode-TextButton,
+html body .gwt-Button:not(.ode-SimpleMockComponent *),
+html body .ode-tutorialButton {
+  background-color: var(--aq-primary);
+  background-image: none;
+  color: #fff;
+  font-weight: 800;
+  border: 0;
+  border-radius: 10px;
+  padding: 6px 14px;
+  box-shadow: 0 4px 0 var(--aq-primary-edge);
+  text-shadow: none;
+  position: relative;
+  top: 0;
+  margin-bottom: 4px;
+  transition: top .06s, box-shadow .06s, filter .12s;
+  cursor: pointer;
+}
+html body .ode-ProjectListButton:hover,
+html body .ode-TextButton:hover,
+html body .gwt-Button:not(.ode-SimpleMockComponent *):hover,
+html body .ode-ProjectListButton-up-hovering {
+  background-color: var(--aq-primary);
+  filter: brightness(1.1);
+}
+html body .ode-ProjectListButton:active,
+html body .ode-TextButton:active,
+html body .gwt-Button:not(.ode-SimpleMockComponent *):active,
+html body .ode-ProjectListButton-down,
+html body .ode-ProjectListButton-down-hovering,
+html body .ode-TextButton-down-hovering,
+html body .gwt-Button-down-hovering:not(.ode-SimpleMockComponent *) {
+  top: 3px;
+  border: 0;
+  box-shadow: 0 1px 0 var(--aq-primary-edge);
+}
+html body .ode-ProjectListButton .material-icons,
+html body .ode-TextButton .material-icons,
+html body .gwt-Button .material-icons { color: inherit; }
+/* Designer / Blocks switch: the view you are in stays pressed */
+html body .ya-Toolbar .right .ode-ProjectListButton-up-disabled,
+html body .ya-Toolbar .right .ode-ProjectListButton-down-disabled {
+  opacity: 1;
+  background-color: var(--aq-teal);
+  box-shadow: 0 1px 0 var(--aq-teal-edge);
+  top: 3px;
+}
+/* joined button groups keep one shared edge */
+html body .ode-ProjectListButton.bleft { border-radius: 10px 0 0 10px; }
+html body .ode-ProjectListButton.bright { border-radius: 0 10px 10px 0; }
+html body .ode-ProjectListButton.bmiddle { border-radius: 0; }
+/* destructive actions */
+html body .ode-ProjectListButton.red,
+html body .ode-TextButton.red,
+html body .ode-ProjectListButton[title*="rash"],
+html body .ode-ProjectListButton[title*="elete"] {
+  background-color: var(--aq-danger);
+  box-shadow: 0 4px 0 var(--aq-danger-edge);
+}
+/* toolbar drop-downs outside the top bar */
+html body .ActionDropDown-Default,
+html body .ActionDropDown-Options { border-radius: 10px; font-weight: 800; }
+
+/* ---- project list ---- */
+html body .ode-ProjectTable { border: 3px solid var(--aq-primary-tint); border-radius: 14px; }
+html body .ode-ProjectHeaderRow { border-bottom: 3px solid var(--aq-primary-tint); font-weight: 800; }
+html body .ode-ProjectRowUnHighlighted { height: 38px; font-weight: 700; }
+html body .ode-ProjectRowHighlighted { background-color: var(--aq-primary-tint) !important; }
+html body .ode-ProjectNameLabel { font-weight: 800; }
+
+/* ---- designer ---- */
+html body .ode-Box-header-caption,
+html body .ode-Box-header-caption-highlighted { font-weight: 800; }
+html body .gwt-TabBar .gwt-TabBarItem {
+  background-color: var(--aq-primary-tint);
+  border: 0;
+  border-radius: 10px 10px 0 0;
+  font-weight: 800;
+}
+html body .gwt-TabBar .gwt-TabBarItem-selected { background-color: var(--aq-teal); color: #fff; border: 0; }
+html body .ode-SimpleMockForm-selected,
+html body .ode-Icon-selected { border-color: var(--aq-teal); }
+html body .gwt-TreeItem-selected { background-color: var(--aq-primary-tint) !important; border-radius: 8px; }
+
+/* ---- dialogs ---- */
+html body .ode-DialogBox,
+html body .gwt-DialogBox {
+  border: 0;
+  border-radius: 18px;
+  box-shadow: 0 7px 0 rgba(43, 37, 80, .3), 0 16px 40px rgba(43, 37, 80, .35);
+  overflow: hidden;
+}
+html body .ode-DialogBox .Caption,
+html body .gwt-DialogBox .Caption {
+  font-family: var(--aq-display);
+  font-weight: 400;
+  background: var(--aq-primary);
+  color: #fff;
+  border: 0;
+  letter-spacing: .01em;
+}
+html body .ode-DialogBox .Caption .gwt-Label,
+html body .ode-DialogBox .Caption * { font-family: var(--aq-display); color: #fff; }
+html body .ode-noDialogDiv { border-radius: 18px; overflow: hidden; box-shadow: 0 7px 0 rgba(43, 37, 80, .3); }
+html body .ode-noDialogDivHeader { background-color: var(--aq-primary); border: 0; }
+html body .ode-headerTitle, html body .ode-tutorialsTitle { font-family: var(--aq-display); font-weight: 400; }
+html body .ode-noDialogExampleDiv { border-radius: 14px; box-shadow: 0 0 0 3px var(--aq-primary-tint); }
+
+html body input[type=text], html body input[type=password], html body .gwt-TextBox,
+html body .ode-LabeledTextBox input {
+  border: 2px solid #dcd5fa;
+  border-radius: 8px;
+  font-weight: 700;
+}
+html body input[type=text]:focus, html body .gwt-TextBox:focus { outline: none; border-color: var(--aq-primary); }
+
+/* menus */
+html body .gwt-MenuBar-vertical, html body .ode-ContextMenu {
+  border: 0;
+  border-radius: 12px;
+  box-shadow: 0 5px 0 rgba(43, 37, 80, .22), 0 10px 26px rgba(43, 37, 80, .25);
+  overflow: hidden;
+}
+html body .gwt-PopupPanel:has(> .popupContent > .ode-ContextMenu),
+html body .gwt-PopupPanel:has(.ode-ContextMenu) {
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+}
+html body .ode-ContextMenu { padding: 5px; background: #fff; }
+html body .ode-ContextMenuItem { font-weight: 700; border-radius: 8px; padding: 6px 12px; }
+html body .ode-ContextMenuItem-selected { background: var(--aq-primary); color: #fff; }
+html body .gwt-MenuBar .gwt-MenuItem { font-weight: 700; }
+html body .gwt-MenuBar .gwt-MenuItem-selected { background: var(--aq-primary); color: #fff; }
+
+@media (prefers-reduced-motion: reduce) {
+  html body .ode-ProjectListButton, html body .ode-TextButton, html body .gwt-Button { transition: none; }
+}
