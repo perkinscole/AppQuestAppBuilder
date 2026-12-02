@@ -243,6 +243,7 @@ public class DesignToolbar extends Toolbar {
       projectEditor.selectFileEditor(screen.blocksEditor);
       toggleEditor(true);
     }
+    com.google.appinventor.client.appquest.AqBridge.viewChanged();
     Ode.getInstance().getTopToolbar().updateFileMenuButtons(Ode.DESIGNER);
     // Inform the Blockly Panel which project/screen (aka form) we are working on
     BlocklyPanel.setCurrentForm(projectId + "_" + newScreenName);

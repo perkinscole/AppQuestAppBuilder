@@ -635,6 +635,13 @@
   theme.rel = 'stylesheet';
   theme.href = 'static/appquest/editor.css';
   (document.body || document.documentElement).appendChild(theme);
+  var shellCss = document.createElement('link');
+  shellCss.rel = 'stylesheet';
+  shellCss.href = 'static/appquest/shell.css';
+  (document.body || document.documentElement).appendChild(shellCss);
+  var shellJs = document.createElement('script');
+  shellJs.src = 'static/appquest/shell.js';
+  document.head.appendChild(shellJs);
 
 
   if (window.AQBridge) { AQ.bridgeReady(); }

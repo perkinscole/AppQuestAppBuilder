@@ -365,6 +365,12 @@ public final class YaFormEditor extends DesignerEditor<YoungAndroidFormNode, Moc
   }
 
   /** Creates a component (and its children) from its saved form inside a container. */
+  /** Name of the single selected component, or "" when none or several are selected. */
+  public String aqSelectedName() {
+    java.util.List<MockComponent> selected = getForm().getSelectedComponents();
+    return selected != null && selected.size() == 1 ? selected.get(0).getName() : "";
+  }
+
   public MockComponent aqCreateComponent(JSONObject json, MockContainer container) {
     return createMockComponent(json, container, MockForm.TYPE);
   }

@@ -447,6 +447,7 @@ public class Ode implements EntryPoint {
         public void run() {
           ProjectListBox.getProjectListBox().loadProjectList();
           currentView = PROJECTS;
+          com.google.appinventor.client.appquest.AqBridge.viewChanged();
           getTopToolbar().updateFileMenuButtons(currentView);
           deckPanel.showWidget(projectsTabIndex);
           // If we started a project, then the start button was disabled (to avoid
@@ -532,6 +533,7 @@ public class Ode implements EntryPoint {
     // ***** THE PROJECT EDITOR TAB DOES NOT DISPLAY CORRECTLY IF THERE IS NO CURRENT EDITOR. *****
     showTutorials();
     currentView = DESIGNER;
+    com.google.appinventor.client.appquest.AqBridge.viewChanged();
     getTopToolbar().updateFileMenuButtons(currentView);
     if (currentFileEditor != null) {
       deckPanel.showWidget(projectEditorTabIndex);

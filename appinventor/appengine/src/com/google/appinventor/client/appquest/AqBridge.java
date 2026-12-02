@@ -9,7 +9,9 @@ import com.google.appinventor.client.Ode;
 import com.google.appinventor.client.OdeAsyncCallback;
 import com.google.appinventor.client.editor.FileEditor;
 import com.google.appinventor.client.editor.ProjectEditor;
+import com.google.appinventor.client.editor.blocks.BlocksEditor;
 import com.google.appinventor.client.editor.designer.DesignerEditor;
+import com.google.appinventor.client.editor.youngandroid.DesignToolbar;
 import com.google.appinventor.client.editor.simple.components.AqDesignerSync;
 import com.google.appinventor.client.editor.youngandroid.YaFormEditor;
 import com.google.appinventor.client.explorer.project.Project;
@@ -17,6 +19,7 @@ import com.google.appinventor.client.explorer.project.ProjectChangeAdapter;
 import com.google.appinventor.shared.rpc.project.ProjectNode;
 import com.google.appinventor.shared.rpc.project.ProjectRootNode;
 import com.google.gwt.core.client.JsArrayString;
+import com.google.gwt.core.client.Scheduler;
 import com.google.gwt.user.client.Command;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -115,6 +118,45 @@ public final class AqBridge {
     return names;
   }
 
+  /** Which part of the editor is showing: projects, design, code or other. */
+  private static String view() {
+    Ode ode = Ode.getInstance();
+    if (ode.getCurrentView() == Ode.PROJECTS) {
+      return "projects";
+    }
+    if (ode.getCurrentView() != Ode.DESIGNER || ode.getDesignToolbar() == null) {
+      return "other";
+    }
+    return ode.getDesignToolbar().getCurrentView() == DesignToolbar.View.BLOCKS
+        ? "code" : "design";
+  }
+
+  /** Name of the one component selected in the Designer, or "" if none or several. */
+  private static String selectedComponent() {
+    FileEditor editor = Ode.getInstance().getCurrentFileEditor();
+    return editor instanceof YaFormEditor ? ((YaFormEditor) editor).aqSelectedName() : "";
+  }
+
+  /** Switches to the blocks of the current screen and opens the drawer of one component. */
+  private static void showBlocksFor(final String componentName) {
+    Ode ode = Ode.getInstance();
+    DesignToolbar toolbar = ode.getDesignToolbar();
+    if (toolbar == null || toolbar.getCurrentProject() == null) {
+      return;
+    }
+    toolbar.switchToScreen(ode.getCurrentYoungAndroidProjectId(),
+        toolbar.getCurrentProject().currentScreen, DesignToolbar.View.BLOCKS);
+    Scheduler.get().scheduleDeferred(new Scheduler.ScheduledCommand() {
+      @Override
+      public void execute() {
+        FileEditor editor = Ode.getInstance().getCurrentFileEditor();
+        if (editor instanceof BlocksEditor) {
+          ((BlocksEditor) editor).showComponentBlocks(componentName);
+        }
+      }
+    });
+  }
+
   private static void saveNow() {
     Ode.getInstance().getEditorManager().saveDirtyEditors(new Command() {
       @Override
@@ -179,6 +221,13 @@ public final class AqBridge {
     }
   }-*/;
 
+  /** Tells the script that the visible part of the editor changed. */
+  public static native void viewChanged() /*-{
+    if ($wnd.AQCollab && $wnd.AQCollab.viewChanged) {
+      $wnd.AQCollab.viewChanged();
+    }
+  }-*/;
+
   private static native void notifyOpened(String projectId, String name) /*-{
     if ($wnd.AQCollab) {
       $wnd.AQCollab.projectOpened(projectId, name);
@@ -209,6 +258,9 @@ public final class AqBridge {
       formJson: $entry(@com.google.appinventor.client.appquest.AqBridge::formJson(Ljava/lang/String;Ljava/lang/String;)),
       reconcileForm: $entry(@com.google.appinventor.client.appquest.AqBridge::reconcileForm(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)),
       formNames: $entry(@com.google.appinventor.client.appquest.AqBridge::formNames(Ljava/lang/String;)),
+      view: $entry(@com.google.appinventor.client.appquest.AqBridge::view()),
+      selectedComponent: $entry(@com.google.appinventor.client.appquest.AqBridge::selectedComponent()),
+      showBlocksFor: $entry(@com.google.appinventor.client.appquest.AqBridge::showBlocksFor(Ljava/lang/String;)),
       saveNow: $entry(@com.google.appinventor.client.appquest.AqBridge::saveNow()),
       refreshNodes: $entry(@com.google.appinventor.client.appquest.AqBridge::refreshNodes(Ljava/lang/String;))
     };

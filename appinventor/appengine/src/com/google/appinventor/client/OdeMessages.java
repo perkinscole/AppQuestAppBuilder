@@ -194,11 +194,11 @@ public interface OdeMessages extends Messages, ComponentTranslations {
   @Description("Label of the button for switching screens")
   String screensButton();
 
-  @DefaultMessage("Blocks")
+  @DefaultMessage("Code")
   @Description("Label of the button for switching to the blocks editor")
   String switchToBlocksEditorButton();
 
-  @DefaultMessage("Designer")
+  @DefaultMessage("Design")
   @Description("Label of the button for switching to the form editor")
   String switchToFormEditorButton();
 
@@ -646,7 +646,7 @@ public interface OdeMessages extends Messages, ComponentTranslations {
   String invalidExtensionInProject(String projectName);
 
   //Connect
-  @DefaultMessage("Connect")
+  @DefaultMessage("Test on phone")
   @Description("Label of the button leading to Connect related cascade items")
   String connectTabName();
 
