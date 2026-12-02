@@ -249,6 +249,7 @@
     var key = JSON.stringify(shared);
     var section = document.getElementById('aq-shared');
     if (section && key === sharedKey && section.parentNode === box) { return; }
+    if (section && q('.aq-confirm', section) && shared.length) { return; }
     sharedKey = key;
     if (section) { section.remove(); }
     if (!shared.length) { return; }
@@ -261,15 +262,60 @@
       card.appendChild(make('span', { 'class': 'aq-thumb' }));
       card.appendChild(make('span', { 'class': 'aq-name' }, p.name));
       card.appendChild(make('span', { 'class': 'aq-by' }, 'By ' + p.owner + ' \u00b7 edited ' + when(p.modified)));
+      var here = p.here || [];
+      if (here.length) {
+        card.appendChild(make('span', { 'class': 'aq-here' }, here.length === 1
+          ? here[0] + ' is in it now'
+          : here.length === 2 ? here[0] + ' and ' + here[1] + ' are in it now'
+            : here[0] + ' and ' + (here.length - 1) + ' others are in it now'));
+      }
       var foot = make('span', { 'class': 'aq-foot' });
-      foot.appendChild(make('span', { 'class': 'aq-open' }, p.canEdit ? 'Open' : 'Look'));
+      foot.appendChild(make('span', { 'class': 'aq-open' },
+        p.canEdit ? (here.length ? 'Join' : 'Open') : 'Look'));
       foot.appendChild(make('span', { 'class': 'aq-badge' + (p.canEdit ? ' aq-edit' : '') },
         p.canEdit ? 'Can edit' : 'View only'));
       card.appendChild(foot);
-      grid.appendChild(card);
+      var wrap = make('div', { 'class': 'aq-shared-wrap' });
+      var remove = make('button', { type: 'button', 'class': 'aq-remove', title: 'Remove from my list',
+        'aria-label': 'Remove ' + p.name + ' from my list' }, 'close');
+      remove.addEventListener('click', function () { confirmRemove(p, wrap, remove); });
+      wrap.appendChild(card);
+      wrap.appendChild(remove);
+      grid.appendChild(wrap);
     });
     section.appendChild(grid);
     box.appendChild(section);
+  }
+  // Removing only takes the project off this person's page; the owner keeps
+  // it and can share it again.
+  function confirmRemove(p, wrap, button) {
+    if (q('.aq-confirm', wrap)) { return; }
+    var box = make('div', { 'class': 'aq-confirm', role: 'alertdialog',
+      'aria-label': 'Remove ' + p.name + ' from my list?' });
+    box.appendChild(make('p', {}, 'Remove "' + p.name + '" from your list? ' + p.owner +
+      ' keeps the project and can share it with you again.'));
+    var yes = make('button', { type: 'button', 'class': 'aq-yes' }, 'Remove');
+    var no = make('button', { type: 'button', 'class': 'aq-no' }, 'Keep');
+    no.addEventListener('click', function () { box.remove(); button.focus(); });
+    yes.addEventListener('click', function () {
+      yes.disabled = true;
+      fetch('/aq/api/share/remove', { method: 'POST', credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json', 'X-AppQuest': '1' },
+        body: JSON.stringify({ project: p.id, user: 0 }) })
+        .then(function (res) {
+          if (!res.ok) { throw new Error('failed'); }
+          shared = shared.filter(function (x) { return x.id !== p.id; });
+          drawShared();
+        })
+        .catch(function () {
+          yes.disabled = false;
+          q('p', box).textContent = 'That did not work. Check your connection and try again.';
+        });
+    });
+    box.appendChild(no);
+    box.appendChild(yes);
+    wrap.appendChild(box);
+    no.focus();
   }
   function setUpShared(v) {
     if (v !== 'projects') { return; }

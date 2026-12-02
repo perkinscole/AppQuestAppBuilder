@@ -662,8 +662,8 @@ html[data-aq-view="projects"] #aq-shared { display: block; margin-top: 34px; }
   margin-bottom: 8px;
   background: #d6f5f5 url("thumb.svg") no-repeat center bottom / auto 86px;
 }
-.aq-shared-card:nth-child(3n+2) .aq-thumb { background-color: #fff0c7; }
-.aq-shared-card:nth-child(3n+3) .aq-thumb { background-color: #ffe9ee; }
+.aq-shared-wrap:nth-child(3n+2) .aq-thumb { background-color: #fff0c7; }
+.aq-shared-wrap:nth-child(3n+3) .aq-thumb { background-color: #ffe9ee; }
 .aq-shared-card .aq-name { padding: 0 14px; font-size: 17px; font-weight: 800; overflow-wrap: anywhere; }
 .aq-shared-card .aq-by { padding: 0 14px; font-size: 13px; font-weight: 600; color: #5d5880; }
 .aq-shared-card .aq-foot { display: flex; align-items: center; gap: 8px; padding: 8px 14px 0; }
@@ -691,3 +691,64 @@ html[data-aq-view="projects"] body .ode-Box-projectlist .ode-ProjectTable {
   overflow: visible !important;
   flex: none;
 }
+
+/* shared cards: who is in it now, and remove from my list */
+.aq-shared-wrap { position: relative; display: flex; }
+.aq-shared-wrap > .aq-shared-card { flex: 1; min-width: 0; }
+.aq-shared-card .aq-here {
+  align-self: flex-start;
+  margin: 4px 14px 0;
+  padding: 3px 9px 3px 8px;
+  border-radius: 8px;
+  background: #dff7e6;
+  color: #135c2c;
+  font-size: 13px;
+  font-weight: 800;
+}
+.aq-shared-card .aq-here::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: #1fa64a;
+}
+.aq-shared-card .aq-foot { margin-top: auto; }
+.aq-remove {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 9px;
+  background: #fff;
+  color: var(--aq-ink);
+  box-shadow: 0 2px 0 rgba(43, 37, 80, .2);
+  font-family: 'Material Icons';
+  font-size: 18px;
+  line-height: 30px;
+  padding: 0;
+  cursor: pointer;
+}
+.aq-remove:hover { background: #ffe9ee; color: #8a1733; }
+.aq-remove:focus-visible, .aq-confirm button:focus-visible { outline: 3px solid var(--aq-primary); outline-offset: 2px; }
+.aq-confirm {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, .97);
+  box-sizing: border-box;
+}
+.aq-confirm p { flex: 1 1 100%; margin: 0 0 4px; font-size: 14px; font-weight: 700; color: var(--aq-ink); text-align: center; }
+.aq-confirm button { border: 0; border-radius: 10px; padding: 8px 16px; font: 800 14px Nunito, sans-serif; cursor: pointer; }
+.aq-confirm .aq-no { background: #f1eefc; color: var(--aq-ink); }
+.aq-confirm .aq-yes { background: #e23d5c; color: #fff; box-shadow: 0 3px 0 #a11d3c; }

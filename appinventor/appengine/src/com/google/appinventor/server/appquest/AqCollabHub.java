@@ -197,6 +197,20 @@ public final class AqCollabHub {
     return true;
   }
 
+  /** Names of the people who have a project open right now, other than one user. */
+  public synchronized List<String> peopleIn(long projectId, String exceptUuid) {
+    List<String> names = new ArrayList<>();
+    Room room = rooms.get(projectId);
+    if (room != null) {
+      for (Member m : room.members.values()) {
+        if (!m.userUuid.equals(exceptUuid) && !names.contains(m.name)) {
+          names.add(m.name);
+        }
+      }
+    }
+    return names;
+  }
+
   /** Disconnects a user from a project, used when their access is taken away. */
   public void dropUser(long projectId, String userUuid) {
     List<Member> dropped = new ArrayList<>();
