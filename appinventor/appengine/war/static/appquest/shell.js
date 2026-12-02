@@ -220,16 +220,74 @@
     if (extra.parentNode !== column || column.lastElementChild !== extra) { column.appendChild(extra); }
   }
 
+  // ---- my projects: "Shared with me" ---------------------------------------
+  var shared = null, sharedKey = '', sharedAt = 0;
+  function when(ms) {
+    var mins = Math.round((Date.now() - ms) / 60000);
+    if (mins < 2) { return 'just now'; }
+    if (mins < 60) { return mins + ' minutes ago'; }
+    if (mins < 60 * 36) { return Math.round(mins / 60) + ' hours ago'; }
+    return Math.round(mins / 1440) + ' days ago';
+  }
+  function loadShared() {
+    if (Date.now() - sharedAt < 15000) { return; }
+    sharedAt = Date.now();
+    fetch('/aq/api/shared', { credentials: 'same-origin' })
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (list) { if (list) { shared = list; drawShared(); } })
+      .catch(function () { /* try again on the next tick */ });
+  }
+  function drawShared() {
+    var box = q('.ode-Box-projectlist');
+    if (!box || !shared) { return; }
+    // projects other people own are shown in their own section, not among mine
+    var ids = {};
+    shared.forEach(function (p) { ids[p.id] = true; });
+    qa('[data-aq-pid]', box).forEach(function (row) {
+      row.classList.toggle('aq-shared-row', !!ids[row.getAttribute('data-aq-pid')]);
+    });
+    var key = JSON.stringify(shared);
+    var section = document.getElementById('aq-shared');
+    if (section && key === sharedKey && section.parentNode === box) { return; }
+    sharedKey = key;
+    if (section) { section.remove(); }
+    if (!shared.length) { return; }
+    section = make('section', { id: 'aq-shared', 'aria-label': 'Shared with me' });
+    section.appendChild(make('h2', {}, 'Shared with me'));
+    var grid = make('div', { 'class': 'aq-shared-grid' });
+    shared.forEach(function (p) {
+      var card = make('a', { 'class': 'aq-shared-card',
+        href: (p.canEdit ? '/?aqopen=' : '/?aqview=') + p.id });
+      card.appendChild(make('span', { 'class': 'aq-thumb' }));
+      card.appendChild(make('span', { 'class': 'aq-name' }, p.name));
+      card.appendChild(make('span', { 'class': 'aq-by' }, 'By ' + p.owner + ' \u00b7 edited ' + when(p.modified)));
+      var foot = make('span', { 'class': 'aq-foot' });
+      foot.appendChild(make('span', { 'class': 'aq-open' }, p.canEdit ? 'Open' : 'Look'));
+      foot.appendChild(make('span', { 'class': 'aq-badge' + (p.canEdit ? ' aq-edit' : '') },
+        p.canEdit ? 'Can edit' : 'View only'));
+      card.appendChild(foot);
+      grid.appendChild(card);
+    });
+    section.appendChild(grid);
+    box.appendChild(section);
+  }
+  function setUpShared(v) {
+    if (v !== 'projects') { return; }
+    loadShared();
+    drawShared();
+  }
+
   // ---- keep it applied -----------------------------------------------------
   function apply() {
     var v = view();
     if (root.getAttribute('data-aq-view') !== v) {
       root.setAttribute('data-aq-view', v);
       root.classList.remove('aq-menu-open');
+      sharedAt = 0;   // refresh "Shared with me" whenever the project list is shown
       // let the blocks workspace and the phone measure the new layout
       setTimeout(function () { window.dispatchEvent(new Event('resize')); }, 60);
     }
-    try { setUpHeader(v); setUpTabs(); setUpPalette(); setUpProps(v); }
+    try { setUpHeader(v); setUpTabs(); setUpPalette(); setUpProps(v); setUpShared(v); }
     catch (e) { if (window.console) { console.warn('AppQuest layout', e); } }
   }
   AQ.viewChanged = function () { setTimeout(apply, 0); setTimeout(apply, 250); };

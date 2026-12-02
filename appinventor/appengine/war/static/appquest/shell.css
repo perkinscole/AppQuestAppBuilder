@@ -634,3 +634,48 @@ html body .aq-header > .left > .ya-ProjectName { flex: 0 1 auto; }
   html[data-aq-view="design"] body .ode-WorkColumns { grid-template-columns: 290px minmax(0, 1fr) 250px; }
   html[data-aq-view="design"] body .ode-CollapsablePanel { grid-template-columns: 70px minmax(0, 1fr); }
 }
+
+/* ---- shared with me ---- */
+html[data-aq-view="projects"] body .ode-ProjectRowList > .aq-shared-row { display: none !important; }
+#aq-shared { display: none; }
+html[data-aq-view="projects"] #aq-shared { display: block; margin-top: 34px; }
+#aq-shared h2 { margin: 0 0 14px; font-family: var(--aq-display); font-weight: 400; font-size: 24px; color: var(--aq-ink); }
+.aq-shared-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px; }
+.aq-shared-card {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-bottom: 14px;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 5px 0 #dcd5fa;
+  overflow: hidden;
+  color: var(--aq-ink);
+  text-decoration: none;
+  position: relative;
+  top: 0;
+}
+.aq-shared-card:hover { top: -2px; box-shadow: 0 7px 0 #dcd5fa; color: var(--aq-ink); }
+.aq-shared-card:focus-visible { outline: 4px solid var(--aq-primary); outline-offset: 2px; }
+.aq-shared-card .aq-thumb {
+  height: 104px;
+  margin-bottom: 8px;
+  background: #d6f5f5 url("thumb.svg") no-repeat center bottom / auto 86px;
+}
+.aq-shared-card:nth-child(3n+2) .aq-thumb { background-color: #fff0c7; }
+.aq-shared-card:nth-child(3n+3) .aq-thumb { background-color: #ffe9ee; }
+.aq-shared-card .aq-name { padding: 0 14px; font-size: 17px; font-weight: 800; overflow-wrap: anywhere; }
+.aq-shared-card .aq-by { padding: 0 14px; font-size: 13px; font-weight: 600; color: #5d5880; }
+.aq-shared-card .aq-foot { display: flex; align-items: center; gap: 8px; padding: 8px 14px 0; }
+.aq-shared-card .aq-open {
+  flex: 1;
+  text-align: center;
+  border-radius: 10px;
+  padding: 7px;
+  font-weight: 800;
+  background: var(--aq-primary);
+  color: #fff;
+  box-shadow: 0 3px 0 var(--aq-primary-edge);
+}
+.aq-shared-card .aq-badge { border-radius: 8px; padding: 5px 10px; font-size: 13px; font-weight: 800; background: #f1eefc; color: var(--aq-ink); }
+.aq-shared-card .aq-badge.aq-edit { background: #d6f5f5; color: #07595b; }

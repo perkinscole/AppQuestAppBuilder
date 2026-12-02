@@ -57,6 +57,8 @@ public class ProjectListItem extends Composite {
     Date dateModified = new Date(project.getDateModified());
 
     nameLabel.setText(project.getProjectName());
+    // AppQuest: lets the page layer tell which project a row is.
+    container.getElement().setAttribute("data-aq-pid", String.valueOf(project.getProjectId()));
     dateModifiedLabel.setText(dateTimeFormat.format(dateModified));
     dateCreatedLabel.setText(dateTimeFormat.format(dateCreated));
     this.project = project;

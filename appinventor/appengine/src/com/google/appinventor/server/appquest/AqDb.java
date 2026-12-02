@@ -640,6 +640,35 @@ public final class AqDb {
     }
   }
 
+  /** Projects other people have shared with this user, newest first. */
+  public JSONArray listSharedWith(String userUuid) {
+    JSONArray out = new JSONArray();
+    try (Connection conn = pool.getConnection();
+        PreparedStatement ps = conn.prepareStatement(
+            "SELECT p.id, p.name, x.level, o.email,"
+                + " COALESCE(s.displayName, t.displayName) AS owner,"
+                + " EXTRACT(EPOCH FROM p.modifiedDate) * 1000 AS modified"
+                + " FROM aq_access x JOIN account me ON me.id = x.accountId"
+                + " JOIN project p ON p.id = x.projectId JOIN account o ON o.id = p.userId"
+                + " LEFT JOIN aq_student s ON s.accountId = o.id"
+                + " LEFT JOIN aq_teacher t ON t.accountId = o.id"
+                + " WHERE me.uuid = ?::UUID AND o.id <> me.id AND NOT p.trashflag"
+                + " AND x.level >= " + LEVEL_VIEW + " ORDER BY p.modifiedDate DESC")) {
+      ps.setString(1, userUuid);
+      ResultSet rs = ps.executeQuery();
+      while (rs.next()) {
+        String owner = rs.getString("owner");
+        out.put(new JSONObject().put("id", rs.getLong("id")).put("name", rs.getString("name"))
+            .put("owner", owner != null ? owner : rs.getString("email"))
+            .put("canEdit", rs.getInt("level") >= LEVEL_EDIT)
+            .put("modified", rs.getLong("modified")));
+      }
+      return out;
+    } catch (SQLException e) {
+      throw fail(e);
+    }
+  }
+
   /** Classmates of a student (or the students of a teacher) for the share picker. */
   public JSONArray listClassmates(String userUuid) {
     JSONArray out = new JSONArray();

@@ -129,6 +129,8 @@ public class AqServlet extends HttpServlet {
         ownedClass(teacher(req), classId);
         return db.listStudents(classId);
       }
+      case "/api/shared":
+        return db.listSharedWith(user(req));
       case "/api/share":
         return shareInfo(user(req), longParam(req, "project"));
       case "/api/project": {
