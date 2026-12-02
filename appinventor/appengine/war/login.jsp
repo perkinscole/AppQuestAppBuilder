@@ -1,242 +1,154 @@
-<%@page import="javax.servlet.http.HttpServletRequest"%>
-<%@page import="com.google.appinventor.server.flags.Flag"%>
-<%@page import="com.google.appinventor.server.util.UriBuilder"%>
 <%@page contentType="text/html" pageEncoding="UTF-8" session="false" %>
 <%@page import="org.apache.commons.lang3.StringEscapeUtils"%>
-<!doctype html>
+<%-- AppQuest sign-in page. The forms talk to AqServlet (/aq/auth/...). --%>
 <%
    String error = StringEscapeUtils.escapeHtml4(request.getParameter("error"));
-   String locale = StringEscapeUtils.escapeHtml4(request.getParameter("locale"));
-   String redirect = StringEscapeUtils.escapeHtml4(request.getParameter("redirect"));
-   String repo = StringEscapeUtils.escapeHtml4((String) request.getAttribute("repo"));
-   String autoload = StringEscapeUtils.escapeHtml4((String) request.getAttribute("autoload"));
-   String galleryId = StringEscapeUtils.escapeHtml4((String) request.getAttribute("galleryId"));
-   boolean useGoogle = Flag.createFlag("auth.usegoogle", false).get();
-   String googleClientId = Flag.createFlag("auth.googleclientid", "").get();
-   boolean anonOK = Flag.createFlag("auth.useanon", false).get();
-   boolean showLogin = Flag.createFlag("auth.showlogin", true).get();
-   String newGalleryId = StringEscapeUtils.escapeHtml4(request.getParameter("ng"));
-   String uiPreference = StringEscapeUtils.escapeHtml4(request.getParameter("ui"));
-   if (locale == null) {
-       locale = "en";
-   }
-
 %>
-<html>
-  <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
-    <meta HTTP-EQUIV="pragma" CONTENT="no-cache"/>
-    <meta HTTP-EQUIV="Cache-Control" CONTENT="no-cache, must-revalidate"/>
-    <meta HTTP-EQUIV="expires" CONTENT="0"/>
-    <meta name="google-signin-scope" content="profile email">
-    <meta name="google-signin-client_id" content="<%= googleClientId %>">
-    <script src="https://apis.google.com/js/platform.js" async defer></script>
-
-
-    <title>MIT App Inventor</title>
-    <link href="https://fonts.googleapis.com/css?family=Roboto" rel="stylesheet" type="text/css"/>
-<% if (useGoogle) { %>
-    <script src="//ajax.googleapis.com/ajax/libs/jquery/1.8.2/jquery.min.js"></script>
-    <script language=javascript>
-     var initialized = false;
-     function onSignIn(googleUser) {
-         console.log('onSignIn called, initialized = ' + initialized);
-         if (!initialized) {
-             // ignore onSignIn if we haven't completed the signout below
-             // the idea here is to make sure when we visit this page (login)
-             // that people get a login dialog and don't just immediately get
-             // logged in because they still have authentication cookies in
-             // Google Land
-             return;
-         }
-         var profile = googleUser.getBasicProfile();
-         /* console.log("ID: " + profile.getId()); // Don't send this directly to your server!
-          * console.log('Full Name: ' + profile.getName());
-          * console.log('Given Name: ' + profile.getGivenName());
-          * console.log('Family Name: ' + profile.getFamilyName());
-          * console.log("Image URL: " + profile.getImageUrl());
-          * console.log("Email: " + profile.getEmail());*/
-         // The ID token you need to pass to your backend:
-         var id_token = googleUser.getAuthResponse().id_token;
-         /* console.log("ID Token: " + id_token);*/
-         xhr = new XMLHttpRequest();
-         xhr.open('POST', '/login/');
-         xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
-         xhr.onreadystatechange = function() {
-             if (this.readyState != 4) return;
-             if (this.status == 200) {
-                 // login OK, reload to the index page
-                 window.location = "<%= new UriBuilder("/")
-                                               .add("locale", locale)
-                                               .add("repo", repo)
-                                               .add("ng", newGalleryId)
-                                               .add("galleryId", galleryId).build() %>";
-             } else {
-                 window.alert("Login Incorrect");
-             }
-         };
-         xhr.send('idtoken=' + id_token);
-    };
-    function signOut() {
-      gapi.auth2.init().then(function() {
-        var auth2 = gapi.auth2.getAuthInstance();
-        if (auth2.isSignedIn.get()) {
-          auth2.signOut().then(function () {
-            initialized = true;
-            console.log('User signed out.');
-          });
-        } else {
-          initialized = true;
-          console.log("User wasn't logged in");
-     }
-     });
-     };
-     window.onload = function() {
-         signOut();
-     };
-    </script>
-<% } %>
-  <style type="text/css">
-    #customBtn {
-      display: inline-block;
-      background: #4285f4;
-      color: white;
-      width: 190px;
-      border-radius: 5px;
-      white-space: nowrap;
-    }
-    #customBtn:hover {
-      cursor: pointer;
-    }
-    span.label {
-      font-weight: bold;
-    }
-    span.icon {
-      background: url('/images/g-normal.png') transparent 5px 50% no-repeat;
-      display: inline-block;
-      vertical-align: middle;
-      width: 42px;
-      height: 42px;
-      border-right: #2265d4 1px solid;
-    }
-    span.buttonText {
-      display: inline-block;
-      vertical-align: middle;
-      padding-left: 42px;
-      padding-right: 42px;
-      font-size: 14px;
-      font-weight: bold;
-      /* Use the Roboto font that is loaded in the <head> */
-      font-family: 'Roboto', sans-serif;
-    }
-  </style>
-  </head>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+  <title>Sign in · AppQuest</title>
+  <link rel="icon" href="/static/appquest/logo.svg">
+  <link rel="stylesheet" href="/static/appquest/aq.css">
+</head>
 <body>
-  <center>
-    <h1>${pleaselogin}</h1>
-  </center>
-<% if (error != null) {
-out.println("<center><font color=red><b>" + error + "</b></font></center><br/>");
-   } %>
-<% if (showLogin) { %>
-<form method=POST action="/login">
-<center><table>
-<tr><td>${emailAddressLabel}</td><td><input type=text name=email value="" size="35"></td></tr>
-<tr><td></td></td>
-<tr><td>${passwordLabel}</td><td><input type=password name=password value="" size="35"></td></tr>
-</table></center>
-<% if (locale != null && !locale.equals("")) {
-   %>
-<input type=hidden name=locale value="<%= locale %>">
-<% }
-   if (repo != null && !repo.equals("")) {
-   %>
-<input type=hidden name=repo value="<%= repo %>">
-<% }
-   if (autoload != null && !autoload.equals("")) {
-   %>
-<input type=hidden name=autoload value="<%= autoload %>">
-<% }
-   if (galleryId != null && !galleryId.equals("")) {
-   %>
-<input type=hidden name=galleryId value="<%= galleryId %>">
-<% }
-   if (newGalleryId != null && !newGalleryId.equals("")) {
-   %>
-<input type=hidden name=ng value="<%= newGalleryId %>">
-<% }
-   if (uiPreference != null && !uiPreference.equals("")) {
-   %>
-<input type=hidden name=ui value="<%= uiPreference %>">
-<% } %>
-<% if (redirect != null && !redirect.equals("")) {
-   %>
-<input type=hidden name=redirect value="<%= redirect %>">
-<% } %>
-<p></p>
-<center><input type=Submit value="${login}" style="font-size: 300%;"></center>
-</form>
-<p></p>
-<center><p><a href="<%= new UriBuilder("/login/sendlink")
-                              .add("locale", locale).build() %>"  style="text-decoration:none;">${passwordclickhereLabel}</a></p></center>
-<% } %> <!-- End of showLogin block -->
-<% if (anonOK) { %>
-<center>
-<center>
-<form method=POST action="/login">
-<input type=hidden name=noaccount value=true>
-<input type=submit style="font-size: 20px" value="Continue Without An Account">
-</form>
-</center>
-<br/><br/>or<br/><br/>
-<table border=1 cellpadding=10>
-<tr><td><center>
-<form method=POST action="/login">
-<input type=hidden name=revisit value=true>
-Your Revisit Code:&nbsp;<input type=text name=A value="" size=6 maxlength=6>-<input type=text name=B value="" size=6 maxlength=6>-<input type=text name=C size=6 maxlength=6 value="">-
-<input type=text name=D size=6 maxlength=6 value=""><br/><br/>
-<input type=submit value="Enter with Revisit Code">
-</form>
-</center>
-</td></tr></table>
-</center>
-<% } %>
-<% if (useGoogle) { %>
-<br/><br/>
-<center>
-    <div class="g-signin2" data-onsuccess="onSignIn" data-theme="dark"></div>
-    <br/>
-</center>
-<%    } %>
-<footer>
-<center><a href="<%= new UriBuilder("/login")
-                           .add("locale", "zh_CN")
-                           .add("repo", repo)
-                           .add("autoload", autoload)
-                           .add("galleryId", galleryId)
-                           .add("ng", newGalleryId)
-                           .add("ui", uiPreference)
-                           .add("redirect", redirect).build() %>"  style="text-decoration:none;" >中文</a>&nbsp;
-<a href="<%= new UriBuilder("/login")
-                           .add("locale", "pt")
-                           .add("repo", repo)
-                           .add("autoload", autoload)
-                           .add("galleryId", galleryId)
-                           .add("ng", newGalleryId)
-                           .add("ui", uiPreference)
-                           .add("redirect", redirect).build() %>"  style="text-decoration:none;" >Português</a>&nbsp;
-<a href="<%= new UriBuilder("/login")
-                   .add("locale", "en")
-                   .add("repo", repo)
-                   .add("autoload", autoload)
-                   .add("galleryId", galleryId)
-                   .add("ng", newGalleryId)
-                   .add("ui", uiPreference)
-                   .add("redirect", redirect).build() %>"  style="text-decoration:none;" >English</a></center>
-<p></p>
+<main class="signin">
+  <span class="brand"><img src="/static/appquest/logo.svg" alt="">AppQuest</span>
+  <p class="tagline">Build real phone apps, together.</p>
 
-<p style="text-align: center; clear:both;"><a rel="license" href="http://creativecommons.org/licenses/by-sa/3.0/"
-                                                 target="_blank"><img alt="Creative Commons License" src="/static/images/cc3.png"></a> <br>
-  <a rel="license" href="http://creativecommons.org/licenses/by-sa/3.0/" target="_blank"></a></p>
-</footer>
-</body></html>
+  <div class="card">
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" id="tab-student" aria-selected="true">Student</button>
+      <button type="button" role="tab" id="tab-teacher" aria-selected="false">Teacher</button>
+    </div>
+
+    <form id="student-form" autocomplete="off">
+      <label for="classCode">Class code</label>
+      <input type="text" id="classCode" maxlength="12" autocapitalize="characters"
+             spellcheck="false" required>
+      <label for="username">Username</label>
+      <input type="text" id="username" maxlength="40" autocapitalize="none"
+             spellcheck="false" required>
+      <label for="pin">PIN</label>
+      <input type="password" id="pin" inputmode="numeric" maxlength="40" required>
+      <button class="btn primary" type="submit">Sign in</button>
+      <p class="switch muted">Your teacher gives you these three things.</p>
+    </form>
+
+    <form id="teacher-form" class="hidden">
+      <label for="email">Email</label>
+      <input type="email" id="email" autocomplete="username" required>
+      <label for="password">Password</label>
+      <input type="password" id="password" autocomplete="current-password" required>
+      <button class="btn primary" type="submit">Sign in</button>
+      <p class="switch" id="signup-offer">New here?
+        <button type="button" id="show-signup">Create a teacher account</button></p>
+    </form>
+
+    <form id="signup-form" class="hidden">
+      <label for="su-name">Your name (students see this)</label>
+      <input type="text" id="su-name" maxlength="80" autocomplete="name" required>
+      <label for="su-email">Email</label>
+      <input type="email" id="su-email" autocomplete="username" required>
+      <label for="su-password">Password (8 or more characters)</label>
+      <input type="password" id="su-password" minlength="8" autocomplete="new-password" required>
+      <div id="su-code-row" class="hidden">
+        <label for="su-code">Sign-up code</label>
+        <input type="text" id="su-code" autocomplete="off">
+      </div>
+      <button class="btn primary" type="submit">Create account</button>
+      <p class="switch">Already have one?
+        <button type="button" id="show-signin">Sign in</button></p>
+    </form>
+
+    <div class="error<%= error == null ? " hidden" : "" %>" id="error" role="alert"><%= error == null ? "" : error %></div>
+  </div>
+
+  <footer>AppQuest is built on <a href="https://appinventor.mit.edu" target="_blank"
+    rel="noopener">MIT App Inventor</a>, open source under the Apache 2.0 license.</footer>
+</main>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var params = new URLSearchParams(location.search);
+  var forms = { student: $('student-form'), teacher: $('teacher-form'), signup: $('signup-form') };
+
+  function show(which) {
+    Object.keys(forms).forEach(function (k) { forms[k].classList.toggle('hidden', k !== which); });
+    $('tab-student').setAttribute('aria-selected', which === 'student');
+    $('tab-teacher').setAttribute('aria-selected', which !== 'student');
+    $('error').classList.add('hidden');
+    var first = forms[which].querySelector('input:not([value]), input');
+    try { localStorage.setItem('aq.tab', which === 'student' ? 'student' : 'teacher'); } catch (e) {}
+    if (first) { first.focus(); }
+  }
+
+  // Only ever go back to a page on this site after signing in.
+  function destination(role) {
+    var r = params.get('redirect');
+    if (r && /^\/(?!\/)[\w\-\/?=&.]*$/.test(r)) { return r; }
+    return role === 'teacher' ? '/teacher/' : '/';
+  }
+
+  function post(path, body, role, form) {
+    var button = form.querySelector('button[type=submit]');
+    button.disabled = true;
+    $('error').classList.add('hidden');
+    fetch(path, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-AppQuest': '1' },
+      body: JSON.stringify(body)
+    }).then(function (res) {
+      return res.json().then(function (data) { return { ok: res.ok, data: data }; });
+    }).then(function (r) {
+      if (r.ok) { location.href = destination(role); return; }
+      throw new Error(r.data.error || 'Could not sign in.');
+    }).catch(function (e) {
+      $('error').textContent = e.message || 'Could not reach AppQuest. Check your connection.';
+      $('error').classList.remove('hidden');
+      button.disabled = false;
+    });
+  }
+
+  $('tab-student').onclick = function () { show('student'); };
+  $('tab-teacher').onclick = function () { show('teacher'); };
+  $('show-signup').onclick = function () { show('signup'); };
+  $('show-signin').onclick = function () { show('teacher'); };
+
+  forms.student.onsubmit = function (e) {
+    e.preventDefault();
+    var code = $('classCode').value.trim().toUpperCase();
+    var username = $('username').value.trim().toLowerCase();
+    try { localStorage.setItem('aq.class', code); localStorage.setItem('aq.user', username); } catch (x) {}
+    post('/aq/auth/student', { classCode: code, username: username, pin: $('pin').value }, 'student', forms.student);
+  };
+  forms.teacher.onsubmit = function (e) {
+    e.preventDefault();
+    post('/aq/auth/teacher', { email: $('email').value.trim(), password: $('password').value }, 'teacher', forms.teacher);
+  };
+  forms.signup.onsubmit = function (e) {
+    e.preventDefault();
+    post('/aq/auth/signup', { name: $('su-name').value.trim(), email: $('su-email').value.trim(),
+      password: $('su-password').value, code: $('su-code').value.trim() }, 'teacher', forms.signup);
+  };
+
+  fetch('/aq/config').then(function (r) { return r.json(); }).then(function (c) {
+    if (c.signup === 'closed') { $('signup-offer').classList.add('hidden'); }
+    if (c.signup === 'code') { $('su-code-row').classList.remove('hidden'); $('su-code').required = true; }
+  }).catch(function () {});
+
+  var saved = {};
+  try { saved = { tab: localStorage.getItem('aq.tab'), cls: localStorage.getItem('aq.class'), user: localStorage.getItem('aq.user') }; } catch (e) {}
+  var cls = params.get('class') || saved.cls;
+  if (cls) { $('classCode').value = cls.toUpperCase(); }
+  if (saved.user && !params.get('class')) { $('username').value = saved.user; }
+  show(params.get('class') ? 'student' : (saved.tab === 'teacher' ? 'teacher' : 'student'));
+  if (cls && !$('username').value) { $('username').focus(); }
+  else if (cls && $('username').value) { $('pin').focus(); }
+})();
+</script>
+</body>
+</html>

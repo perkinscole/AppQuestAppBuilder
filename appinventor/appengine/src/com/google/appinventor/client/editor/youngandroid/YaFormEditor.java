@@ -15,6 +15,7 @@ import com.google.appinventor.client.editor.designer.DesignerEditor;
 import com.google.appinventor.client.editor.simple.ComponentNotFoundException;
 import com.google.appinventor.client.editor.simple.SimpleComponentDatabase;
 import com.google.appinventor.client.editor.simple.components.MockComponent;
+import com.google.appinventor.client.editor.simple.components.MockContainer;
 import com.google.appinventor.client.editor.simple.components.MockForm;
 import com.google.appinventor.client.editor.simple.palette.AbstractPalettePanel;
 import com.google.appinventor.client.editor.simple.palette.DropTargetProvider;
@@ -344,6 +345,28 @@ public final class YaFormEditor extends DesignerEditor<YoungAndroidFormNode, Moc
     // of in the blocks editor so that we don't risk it missing any updates.
     root.addDesignerChangeListener(((YaProjectEditor) projectEditor)
         .getBlocksFileEditor(root.getName()));
+    // AppQuest: share Designer changes with other people in the project.
+    root.addDesignerChangeListener(
+        new com.google.appinventor.client.editor.simple.components.AqDesignerSync(this));
+  }
+
+  // ---- AppQuest live collaboration hooks (see AqDesignerSync) ----
+
+  /** Encodes one component, and everything inside it, as saved in the .scm file. */
+  public String aqEncodeComponent(MockComponent component) {
+    StringBuilder sb = new StringBuilder();
+    encodeComponentProperties(component, sb, false);
+    return sb.toString();
+  }
+
+  /** Encodes the whole screen as saved in the .scm file. */
+  public String aqEncodeForm() {
+    return encodeFormAsJsonString(false);
+  }
+
+  /** Creates a component (and its children) from its saved form inside a container. */
+  public MockComponent aqCreateComponent(JSONObject json, MockContainer container) {
+    return createMockComponent(json, container, MockForm.TYPE);
   }
 
   /**

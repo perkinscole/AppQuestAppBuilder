@@ -1,0 +1,7 @@
+.git
+**/build
+**/node_modules
+**/.gwt
+appinventor/Pods
+appinventor/reports
+deploy/.env

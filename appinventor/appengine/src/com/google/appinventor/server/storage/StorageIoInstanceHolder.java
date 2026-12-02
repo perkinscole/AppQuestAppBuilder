@@ -23,7 +23,8 @@ public class StorageIoInstanceHolder {
 
   public static StorageIo getInstance() {
     if (INSTANCE == null) {
-      INSTANCE = new PostgreSQLStorageIo();
+      // AppQuest: wrap the backend so shared projects resolve to their owner.
+      INSTANCE = new com.google.appinventor.server.appquest.AqStorageIo(new PostgreSQLStorageIo());
     }
     return INSTANCE;
   }

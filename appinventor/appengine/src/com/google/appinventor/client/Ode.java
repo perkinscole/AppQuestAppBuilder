@@ -685,6 +685,7 @@ public class Ode implements EntryPoint {
       }
       assetManager.loadAssets(project.getProjectId());
       assetListBox.getAssetList().refreshAssetList(project.getProjectId());
+      com.google.appinventor.client.appquest.AqBridge.projectOpened(project);
     }
     getTopToolbar().updateMoveToTrash(true);
     getTopToolbar().updateFileMenuButtons(Ode.DESIGNER);
@@ -918,6 +919,13 @@ public class Ode implements EntryPoint {
   }
 
   private Promise<Object> maybeOpenLastProject() {
+    // AppQuest: share links land on /?aqopen=<project id>.
+    String sharedProject = Window.Location.getParameter("aqopen");
+    if (sharedProject != null && sharedProject.matches("[0-9]+")
+        && projectManager.getProject(Long.parseLong(sharedProject)) != null) {
+      openProject(sharedProject);
+      return null;
+    }
     if (!handleQueryString() && shouldAutoloadLastProject()) {
       openPreviousProject();
     }
@@ -1148,6 +1156,7 @@ public class Ode implements EntryPoint {
     if ((mayNeedSplash || shouldShowWelcomeDialog()) && !didShowSplash) {
       showSplashScreens();
     }
+    com.google.appinventor.client.appquest.AqBridge.init();
     return resolve(result);
   }
 
@@ -2904,6 +2913,19 @@ public class Ode implements EntryPoint {
 
   public static void setupOrigin(Object service) {
     if (service instanceof ServiceDefTarget) {
+      // AppQuest: a tab opened with ?aqview=<project id> looks at one project
+      // read-only. Tell the server on every call; see OdeAuthFilter.
+      final String viewProject = Window.Location.getParameter("aqview");
+      if (viewProject != null && viewProject.matches("[0-9]+")) {
+        ((ServiceDefTarget) service).setRpcRequestBuilder(
+            new com.google.gwt.user.client.rpc.RpcRequestBuilder() {
+              @Override
+              protected void doFinish(com.google.gwt.http.client.RequestBuilder rb) {
+                super.doFinish(rb);
+                rb.setHeader("X-AppQuest-View", viewProject);
+              }
+            });
+      }
       String host = Window.Location.getProtocol() + "//" + Window.Location.getHost();
       String oldUrl = ((ServiceDefTarget)service).getServiceEntryPoint();
       if (oldUrl.startsWith(GWT.getModuleBaseURL())) {

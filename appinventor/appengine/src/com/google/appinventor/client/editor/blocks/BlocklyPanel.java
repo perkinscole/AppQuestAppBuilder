@@ -759,6 +759,8 @@ public class BlocklyPanel extends HTMLPanel {
       }
     }.bind(workspace));
     this.@com.google.appinventor.client.editor.blocks.BlocklyPanel::workspace = workspace;
+    // AppQuest: let the collaboration script follow this workspace.
+    @com.google.appinventor.client.appquest.AqBridge::workspaceCreated(Ljava/lang/Object;)(workspace);
     workspace.setVisible(false);  // The workspace is invisible by default
   }-*/;
 

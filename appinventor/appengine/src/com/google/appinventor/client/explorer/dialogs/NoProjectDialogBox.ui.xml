@@ -23,7 +23,7 @@
         </h3>
 
         <div id='ode-codiLogoDiv'>
-          <g:Image resource="{res.logo}" altText="MIT App Inventor" height="64px" width="120px"/>
+          <g:Image resource="{res.logo}" altText="AppQuest" height="64px" width="120px"/>
         </div>
       </div>
     </div>

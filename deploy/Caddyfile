@@ -1,0 +1,18 @@
+# Caddy gets and renews the HTTPS certificate for the domain by itself.
+{$APPQUEST_DOMAIN} {
+	encode gzip
+	request_body {
+		max_size 50MB
+	}
+
+	# Live collaboration is a long-lived event stream: pass it straight through.
+	@live path /aq/collab/stream
+	reverse_proxy @live app:8888 {
+		flush_interval -1
+		transport http {
+			read_timeout 0
+		}
+	}
+
+	reverse_proxy app:8888
+}

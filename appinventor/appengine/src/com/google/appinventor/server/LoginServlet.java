@@ -582,8 +582,14 @@ public class LoginServlet extends HttpServlet {
 
     String email = params.get("email");
     String password = params.get("password"); // We don't check it now
-    User user = storageIo.getUserFromEmail(email, true);
+    // AppQuest: never create an account just because someone typed an email.
+    // Accounts are made by teacher sign-up or by a teacher adding students.
+    User user = email == null ? null : storageIo.getUserFromEmail(email, false);
     boolean validLogin = false;
+    if (user == null) {
+      fail(req, resp, bundle.getString("invalidpassword"), locale);
+      return;
+    }
 
     String hash = user.getPassword();
     if ((hash == null) || hash.equals("")) {

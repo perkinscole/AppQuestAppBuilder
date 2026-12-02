@@ -1,10 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <web-app
   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-  xmlns="http://java.sun.com/xml/ns/javaee"
-  xmlns:web="http://java.sun.com/xml/ns/javaee/web-app_2_5.xsd"
-  xsi:schemaLocation="http://java.sun.com/xml/ns/javaee
-  http://java.sun.com/xml/ns/javaee/web-app_2_5.xsd" version="2.5">
+  xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+  xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee
+  http://xmlns.jcp.org/xml/ns/javaee/web-app_3_1.xsd" version="3.1">
 
   <filter>
     <filter-name>odeAuthFilter</filter-name>
@@ -86,6 +85,37 @@
     <url-pattern>/login/*</url-pattern>
   </servlet-mapping>
 
+
+  <!-- AppQuest: sign-in, teacher dashboard and sharing API -->
+  <servlet>
+    <servlet-name>appQuestServlet</servlet-name>
+    <servlet-class>com.google.appinventor.server.appquest.AqServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>appQuestServlet</servlet-name>
+    <url-pattern>/aq/*</url-pattern>
+  </servlet-mapping>
+
+  <!-- AppQuest: live collaboration event stream -->
+  <servlet>
+    <servlet-name>appQuestCollabServlet</servlet-name>
+    <servlet-class>com.google.appinventor.server.appquest.AqCollabServlet</servlet-class>
+    <async-supported>true</async-supported>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>appQuestCollabServlet</servlet-name>
+    <url-pattern>/aq/collab/*</url-pattern>
+  </servlet-mapping>
+
+  <!-- AppQuest: share links -->
+  <servlet>
+    <servlet-name>appQuestShareServlet</servlet-name>
+    <servlet-class>com.google.appinventor.server.appquest.AqShareServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>appQuestShareServlet</servlet-name>
+    <url-pattern>/s/*</url-pattern>
+  </servlet-mapping>
 
   <!-- REST interface Servlet -->
 

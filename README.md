@@ -1,3 +1,30 @@
+# AppQuest
+
+AppQuest is a classroom app builder based on
+[MIT App Inventor](https://appinventor.mit.edu). It keeps everything App
+Inventor does (drag-and-drop screens, blocks, live testing on a phone, APK
+export) and adds what a class needs:
+
+- **Teacher accounts and class rosters.** A teacher signs up, creates a class,
+  and pastes in a list of names. Each student gets a username and a 4-digit
+  PIN, with printable login cards. Students sign in with class code +
+  username + PIN; no email addresses.
+- **Working together, live.** A project can be shared with classmates or by
+  link. Everyone who has it open sees each other's changes to screens and
+  blocks as they happen.
+- **Looking at student work.** The teacher dashboard lists every student's
+  projects. Opening one shows it read-only in the browser, so nothing a
+  teacher clicks while grading changes the student's work. Students can also
+  hand out a "view only" link.
+
+To put it on a server see [deploy/README.md](deploy/README.md). How it is
+built is described in [docs/APPQUEST.md](docs/APPQUEST.md).
+
+AppQuest is not affiliated with or endorsed by MIT. The rest of this file is
+the upstream MIT App Inventor README; it applies to building from source.
+
+---
+
 # Welcome to MIT App Inventor
 
 ## Introduction

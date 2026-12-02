@@ -21,7 +21,7 @@ port = 587
 # keystore = 
 # mailfrom is used as the SMTP mail from when sending email. If it is
 # blank, then user@host (above) is used.
-mailfrom = noreply@qyv.net
+mailfrom = noreply@example.com
 [other]
 # Permit larger projects to be built
 project.maxsize = 50
@@ -36,9 +36,14 @@ gallery.location = https://gallery.example.com
 # active
 # storage.backuptime = 5
 # Whether or not to require the display of the TOS
-require.tos = true
+require.tos = false
 auth.uselocal = true
-auth.useanon = true
+auth.useanon = false
+# AppQuest: who may create a teacher account.
+#   open      anyone who finds the site can sign up as a teacher
+#   disabled  nobody can (use this once your teachers have accounts)
+#   anything else is a code new teachers must type in when signing up
+appquest.signup.code = open
 # Which buildserver to use (default to localhost:9990)
 build.server.host = localhost:9990
 ios.build.server.host = localhost:8890

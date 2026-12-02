@@ -1,0 +1,338 @@
+<!doctype html>
+<!-- AppQuest teacher dashboard. Talks to AqServlet under /aq/api/. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Teacher dashboard · AppQuest</title>
+  <link rel="icon" href="/static/appquest/logo.svg">
+  <link rel="stylesheet" href="/static/appquest/aq.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/teacher/"><img src="/static/appquest/logo.svg" alt="">AppQuest</a>
+  <span class="muted">Teacher dashboard</span>
+  <span class="spacer"></span>
+  <span id="who" class="muted"></span>
+  <a class="btn small" href="/">Open the app builder</a>
+  <a class="btn small" href="/ode/_logout">Sign out</a>
+</header>
+
+<div class="layout">
+  <h1>Your classes</h1>
+  <div class="classes" id="classes"></div>
+
+  <div id="new-class" class="card panel hidden">
+    <form class="row-form" id="new-class-form">
+      <div>
+        <label for="new-class-name">Class name</label>
+        <input type="text" id="new-class-name" maxlength="80" placeholder="Period 3 App Design" required>
+      </div>
+      <button class="btn primary" type="submit">Create class</button>
+      <button class="btn" type="button" id="new-class-cancel">Cancel</button>
+    </form>
+  </div>
+
+  <div id="no-classes" class="card empty hidden">
+    <h2>Make your first class</h2>
+    <p>A class gives you a class code and a set of student logins.<br>
+       Students sign in with the class code, a username and a PIN. No email needed.</p>
+    <button class="btn primary" id="first-class">New class</button>
+  </div>
+
+  <section id="class-view" class="hidden">
+    <div class="card panel">
+      <div class="panel-head">
+        <div class="grow">
+          <h2 id="class-name"></h2>
+          <p class="muted" style="margin:6px 0 0">Class code <span class="code" id="class-code"></span>
+            &nbsp;·&nbsp; Student sign-in link:
+            <a id="class-link" href="#"></a>
+            <button class="btn small" id="copy-link" type="button">Copy</button></p>
+        </div>
+        <button class="btn" id="rename-class" type="button">Rename</button>
+        <button class="btn danger" id="delete-class" type="button">Delete class</button>
+      </div>
+    </div>
+
+    <div class="card panel">
+      <div class="panel-head">
+        <div class="grow">
+          <h3>Add students</h3>
+          <p class="muted" style="margin:4px 0 0">One name per line. Each student gets a username and a 4-digit PIN.</p>
+        </div>
+      </div>
+      <form id="add-form">
+        <textarea id="add-names" rows="4" placeholder="Maya R.&#10;Liam T.&#10;Sofia K."></textarea>
+        <div style="margin-top:10px"><button class="btn primary" type="submit">Add students</button></div>
+      </form>
+      <div class="newpins hidden" id="newpins">
+        <strong>New logins.</strong> PINs are shown only now, so print or copy them before leaving this page.
+        You can give anyone a new PIN later.
+        <div class="table-wrap"><table>
+          <thead><tr><th>Name</th><th>Username</th><th>PIN</th></tr></thead>
+          <tbody id="newpins-body"></tbody>
+        </table></div>
+        <div style="margin-top:10px"><button class="btn" type="button" id="print-cards">Print login cards</button></div>
+      </div>
+    </div>
+
+    <div class="card panel">
+      <div class="panel-head">
+        <div class="grow"><h3>Students and their projects</h3>
+          <p class="muted" style="margin:4px 0 0">Open any project to look at it. Nothing you do there changes the student's work.</p></div>
+        <button class="btn small" type="button" id="refresh">Refresh</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Name</th><th>Username</th><th>Last signed in</th><th>Projects</th><th></th></tr></thead>
+          <tbody id="students"></tbody>
+        </table>
+      </div>
+      <div class="empty hidden" id="no-students">No students yet. Add some above.</div>
+    </div>
+  </section>
+
+  <div class="error hidden" id="error" role="alert"></div>
+
+  <!-- Only visible when printing. -->
+  <div class="cards" id="cards"></div>
+</div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var classes = [], current = null, lastCreated = [];
+
+  function el(tag, props, children) {
+    var node = document.createElement(tag);
+    Object.keys(props || {}).forEach(function (k) {
+      if (k === 'text') { node.textContent = props[k]; }
+      else if (k.slice(0, 2) === 'on') { node[k] = props[k]; }
+      else { node.setAttribute(k, props[k]); }
+    });
+    (children || []).forEach(function (c) { node.appendChild(c); });
+    return node;
+  }
+
+  function api(path, body) {
+    var options = body === undefined ? {} : {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-AppQuest': '1' },
+      body: JSON.stringify(body)
+    };
+    return fetch('/aq/api/' + path, options).then(function (res) {
+      if (res.status === 401) { location.href = '/login/?redirect=/teacher/'; throw new Error('Please sign in.'); }
+      return res.json().then(function (data) {
+        if (!res.ok) { throw new Error(data.error || 'Something went wrong.'); }
+        return data;
+      });
+    });
+  }
+
+  function fail(e) {
+    $('error').textContent = e.message;
+    $('error').classList.remove('hidden');
+  }
+  function clearError() { $('error').classList.add('hidden'); }
+
+  function ago(ms) {
+    if (!ms) { return 'Never'; }
+    var s = Math.max(0, (Date.now() - ms) / 1000);
+    if (s < 90) { return 'Just now'; }
+    if (s < 3600) { return Math.round(s / 60) + ' min ago'; }
+    if (s < 86400) { return Math.round(s / 3600) + ' hr ago'; }
+    if (s < 86400 * 14) { return Math.round(s / 86400) + ' days ago'; }
+    return new Date(ms).toLocaleDateString();
+  }
+
+  function renderClasses() {
+    var box = $('classes');
+    box.textContent = '';
+    classes.forEach(function (c) {
+      box.appendChild(el('button', {
+        'class': 'chip', type: 'button', text: c.name + ' (' + c.students + ')',
+        'aria-pressed': String(current && current.id === c.id),
+        onclick: function () { select(c); }
+      }));
+    });
+    if (classes.length) {
+      box.appendChild(el('button', { 'class': 'btn small', type: 'button', text: '+ New class',
+        onclick: function () { $('new-class').classList.remove('hidden'); $('new-class-name').focus(); } }));
+    }
+    $('no-classes').classList.toggle('hidden', classes.length > 0 || !$('new-class').classList.contains('hidden'));
+    $('class-view').classList.toggle('hidden', !current);
+  }
+
+  function select(c) {
+    current = c;
+    lastCreated = [];
+    $('newpins').classList.add('hidden');
+    try { localStorage.setItem('aq.teacher.class', c.id); } catch (e) {}
+    $('class-name').textContent = c.name;
+    $('class-code').textContent = c.code;
+    var link = location.origin + '/login/?class=' + c.code;
+    $('class-link').textContent = link;
+    $('class-link').href = link;
+    renderClasses();
+    loadStudents();
+  }
+
+  function loadClasses(preferId) {
+    return api('classes').then(function (list) {
+      classes = list;
+      var want = preferId;
+      if (!want) { try { want = Number(localStorage.getItem('aq.teacher.class')); } catch (e) {} }
+      var pick = classes.filter(function (c) { return c.id === want; })[0] || classes[0] || null;
+      current = null;
+      if (pick) { select(pick); } else { renderClasses(); }
+    });
+  }
+
+  function loadStudents() {
+    var classId = current.id;
+    return api('students?class=' + classId).then(function (students) {
+      if (!current || current.id !== classId) { return; }
+      current.students = students.length;
+      current.roster = students;
+      var body = $('students');
+      body.textContent = '';
+      students.forEach(function (s) {
+        var projects = el('div', { 'class': 'projects' });
+        s.projects.forEach(function (p) {
+          projects.appendChild(el('span', {}, [
+            el('a', { href: '/?aqview=' + p.id, target: '_blank', rel: 'noopener', text: p.name,
+              title: 'Open ' + p.name + ' (read only)' }),
+            el('span', { 'class': 'when', text: ago(p.modified) })
+          ]));
+        });
+        if (!s.projects.length) { projects.appendChild(el('span', { 'class': 'muted', text: 'No projects yet' })); }
+        body.appendChild(el('tr', {}, [
+          el('td', { text: s.name }),
+          el('td', {}, [el('span', { 'class': 'code', text: s.username })]),
+          el('td', { text: ago(s.lastSeen) }),
+          el('td', {}, [projects]),
+          el('td', { 'class': 'actions' }, [
+            el('button', { 'class': 'btn small', type: 'button', text: 'New PIN', onclick: function () { resetPin(s); } }),
+            document.createTextNode(' '),
+            el('button', { 'class': 'btn small danger', type: 'button', text: 'Remove', onclick: function () { removeStudent(s); } })
+          ])
+        ]));
+      });
+      $('no-students').classList.toggle('hidden', students.length > 0);
+      renderClasses();
+    }).catch(fail);
+  }
+
+  function resetPin(s) {
+    var typed = prompt('New PIN for ' + s.name + '.\nLeave empty to get a random 4-digit PIN.', '');
+    if (typed === null) { return; }
+    clearError();
+    api('student/pin', { id: s.id, pin: typed }).then(function (r) {
+      alert(s.name + '\nUsername: ' + s.username + '\nNew PIN: ' + r.pin);
+    }).catch(fail);
+  }
+
+  function removeStudent(s) {
+    if (!confirm('Remove ' + s.name + ' from this class?\n\nThis permanently deletes their login and all ' +
+        s.projects.length + ' of their projects.')) { return; }
+    clearError();
+    api('student/delete', { id: s.id }).then(loadStudents).catch(fail);
+  }
+
+  function showNewPins() {
+    var body = $('newpins-body');
+    body.textContent = '';
+    lastCreated.forEach(function (s) {
+      body.appendChild(el('tr', {}, [
+        el('td', { text: s.name }),
+        el('td', {}, [el('span', { 'class': 'code', text: s.username })]),
+        el('td', {}, [el('span', { 'class': 'code', text: s.pin })])
+      ]));
+    });
+    $('newpins').classList.toggle('hidden', !lastCreated.length);
+  }
+
+  function printCards() {
+    var box = $('cards');
+    box.textContent = '';
+    lastCreated.forEach(function (s) {
+      box.appendChild(el('div', { 'class': 'logincard' }, [
+        el('b', { text: s.name }), el('br'),
+        document.createTextNode('AppQuest: ' + location.host), el('br'),
+        document.createTextNode('Class code: ' + current.code), el('br'),
+        document.createTextNode('Username: ' + s.username), el('br'),
+        document.createTextNode('PIN: ' + s.pin)
+      ]));
+    });
+    window.print();
+  }
+
+  $('first-class').onclick = function () {
+    $('new-class').classList.remove('hidden');
+    $('no-classes').classList.add('hidden');
+    $('new-class-name').focus();
+  };
+  $('new-class-cancel').onclick = function () { $('new-class').classList.add('hidden'); renderClasses(); };
+  $('new-class-form').onsubmit = function (e) {
+    e.preventDefault();
+    clearError();
+    api('classes', { name: $('new-class-name').value.trim() }).then(function (c) {
+      $('new-class-name').value = '';
+      $('new-class').classList.add('hidden');
+      return loadClasses(c.id);
+    }).catch(fail);
+  };
+  $('add-form').onsubmit = function (e) {
+    e.preventDefault();
+    var names = $('add-names').value.split('\n').map(function (n) { return n.trim(); }).filter(Boolean);
+    if (!names.length) { return; }
+    clearError();
+    var button = e.target.querySelector('button');
+    button.disabled = true;
+    button.textContent = 'Adding…';
+    api('students', { 'class': current.id, names: names }).then(function (created) {
+      lastCreated = created;
+      $('add-names').value = '';
+      showNewPins();
+      return loadStudents();
+    }).catch(fail).then(function () { button.disabled = false; button.textContent = 'Add students'; });
+  };
+  $('print-cards').onclick = printCards;
+  $('refresh').onclick = function () { clearError(); loadStudents(); };
+  $('copy-link').onclick = function () {
+    navigator.clipboard.writeText($('class-link').href).then(function () {
+      $('copy-link').textContent = 'Copied';
+      setTimeout(function () { $('copy-link').textContent = 'Copy'; }, 1500);
+    });
+  };
+  $('rename-class').onclick = function () {
+    var name = prompt('Class name', current.name);
+    if (!name || !name.trim()) { return; }
+    clearError();
+    api('class/rename', { id: current.id, name: name.trim() }).then(function () { return loadClasses(current.id); }).catch(fail);
+  };
+  $('delete-class').onclick = function () {
+    var n = (current.roster || []).length;
+    if (!confirm('Delete "' + current.name + '"?\n\nThis permanently deletes its ' + n +
+        ' student logins and every project those students made.')) { return; }
+    clearError();
+    api('class/delete', { id: current.id }).then(function () { return loadClasses(); }).catch(fail);
+  };
+
+  api('me').then(function (me) {
+    if (me.role !== 'teacher') {
+      document.querySelector('.layout').textContent = '';
+      document.querySelector('.layout').appendChild(el('div', { 'class': 'card empty' }, [
+        el('h2', { text: 'This page is for teachers' }),
+        el('p', {}, [el('a', { href: '/', text: 'Go to the app builder' })])
+      ]));
+      return;
+    }
+    $('who').textContent = me.name;
+    return loadClasses();
+  }).catch(fail);
+})();
+</script>
+</body>
+</html>

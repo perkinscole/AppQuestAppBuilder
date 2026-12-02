@@ -113,6 +113,28 @@ public class OdeAuthFilter implements Filter {
     String fauxProjectName = userInfo.fauxProjectName;
     String fauxAccountName = userInfo.fauxAccountName;
 
+    // AppQuest: a browser tab opened to look at someone else's project (a
+    // teacher grading, or a "view" share link) says so with this header. The
+    // tab then behaves like stock App Inventor's read-only, single-project
+    // mode. The header only switches the mode on; what the user may actually
+    // read is still decided by AqAccess in the storage layer.
+    String viewProject = httpRequest.getHeader("X-AppQuest-View");
+    if (viewProject != null) {
+      try {
+        long viewProjectId = Long.parseLong(viewProject);
+        if (com.google.appinventor.server.appquest.AqAccess.level(userId, viewProjectId)
+            < com.google.appinventor.server.appquest.AqDb.LEVEL_VIEW) {
+          httpResponse.sendError(HttpServletResponse.SC_NOT_FOUND);
+          return;
+        }
+        isReadOnly = true;
+        oneProjectId = viewProjectId;
+      } catch (NumberFormatException e) {
+        httpResponse.sendError(HttpServletResponse.SC_BAD_REQUEST);
+        return;
+      }
+    }
+
 //    Object oIsAdmin = httpRequest.getSession().getAttribute("isadmin");
 //    if (oIsAdmin != null) {
 //      isAdmin = (boolean) oIsAdmin;

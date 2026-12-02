@@ -109,7 +109,7 @@ public class PostgreSQLStorageIo implements StorageIo {
 
   private S3Access s3access = null;
   private BinaryLRUCache assetCache = null;
-  private static final boolean DEBUG = true;
+  private static final boolean DEBUG = false;
 
   public PostgreSQLStorageIo() {
     // Setup connection
@@ -2727,7 +2727,7 @@ public class PostgreSQLStorageIo implements StorageIo {
     boolean ok = false;
     final String SPLASH_CONFIG_KEY = "splash_config";
     final int DEFAULT_VERSION = 0;
-    final String DEFAULT_CONTENT = "<b>Welcome to MIT App Inventor</b>";
+    final String DEFAULT_CONTENT = "<b>Welcome to AppQuest</b>";
     final int DEFAULT_WIDTH = 350;
     final int DEFAULT_HEIGHT = 100;
 

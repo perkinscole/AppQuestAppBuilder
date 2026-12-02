@@ -293,6 +293,11 @@ public class ProjectServiceImpl extends OdeRemoteServiceServlet implements Proje
   @Override
   public List<UserProject> getProjectInfos() {
     String userId = userInfoProvider.getUserId();
+    // AppQuest: a read-only viewing tab sees just the project being viewed.
+    long oneProjectId = userInfoProvider.getUser().getOneProjectId();
+    if (oneProjectId != 0) {
+      return makeUserProjects(userId, java.util.Collections.singletonList(oneProjectId));
+    }
     List<Long> projectIds = storageIo.getProjects(userId);
     return makeUserProjects(userId, projectIds);
   }

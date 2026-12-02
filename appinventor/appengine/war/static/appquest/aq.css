@@ -1,0 +1,120 @@
+/* AppQuest pages outside the editor: sign-in and the teacher dashboard. */
+@font-face {
+  font-family: "Poppins";
+  src: url("../fonts/Poppins-Regular.ttf");
+  font-weight: 400;
+}
+@font-face {
+  font-family: "Poppins";
+  src: url("../fonts/Poppins-SemiBold.ttf");
+  font-weight: 600;
+}
+:root {
+  --ink: #1f1b3a;
+  --ink-soft: #5d5880;
+  --primary: #5b3fd6;
+  --primary-dark: #4429b8;
+  --primary-tint: #ece8fc;
+  --accent: #ffb020;
+  --bg: #f5f3fc;
+  --card: #ffffff;
+  --line: #ddd7f3;
+  --ok: #0f8f6e;
+  --danger: #c7323f;
+  --danger-tint: #fdecee;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--bg);
+}
+a { color: var(--primary); }
+h1, h2, h3 { margin: 0; font-weight: 600; line-height: 1.25; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600;
+  font-size: 22px; color: var(--ink); text-decoration: none; }
+.brand img { width: 36px; height: 36px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+label { display: block; font-weight: 600; font-size: 13px; margin: 14px 0 4px; }
+input[type=text], input[type=password], input[type=email], textarea {
+  width: 100%; font: inherit; color: inherit; padding: 10px 12px;
+  border: 1.5px solid var(--line); border-radius: 9px; background: #fff;
+}
+input:focus, textarea:focus, button:focus-visible, a:focus-visible {
+  outline: 3px solid rgba(91, 63, 214, .35); outline-offset: 1px; border-color: var(--primary);
+}
+.btn { font: inherit; font-weight: 600; cursor: pointer; border-radius: 9px;
+  padding: 9px 16px; border: 1.5px solid var(--line); background: #fff; color: var(--ink);
+  text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+.btn:hover { border-color: var(--primary); color: var(--primary); }
+.btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn.primary:hover { background: var(--primary-dark); border-color: var(--primary-dark); color: #fff; }
+.btn.danger { color: var(--danger); }
+.btn.danger:hover { border-color: var(--danger); background: var(--danger-tint); }
+.btn.small { padding: 5px 10px; font-size: 13px; }
+.btn[disabled] { opacity: .55; cursor: default; }
+.error { background: var(--danger-tint); color: var(--danger); border-radius: 9px;
+  padding: 9px 12px; margin-top: 14px; font-size: 14px; }
+.muted { color: var(--ink-soft); }
+.hidden { display: none !important; }
+
+/* ---- sign in ---- */
+.signin { min-height: 100vh; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; padding: 28px 16px; }
+.signin .card { width: 100%; max-width: 400px; padding: 26px 26px 28px; margin-top: 22px; }
+.signin .tagline { margin: 6px 0 0; color: var(--ink-soft); }
+.tabs { display: flex; background: var(--primary-tint); border-radius: 10px; padding: 4px; }
+.tabs button { flex: 1; font: inherit; font-weight: 600; border: 0; background: none;
+  padding: 8px; border-radius: 7px; cursor: pointer; color: var(--ink-soft); }
+.tabs button[aria-selected=true] { background: #fff; color: var(--primary);
+  box-shadow: 0 1px 3px rgba(31, 27, 58, .15); }
+.signin form .btn { width: 100%; justify-content: center; margin-top: 20px; padding: 11px; }
+.signin .switch { margin: 16px 0 0; text-align: center; font-size: 14px; }
+.signin .switch button { font: inherit; background: none; border: 0; padding: 0;
+  color: var(--primary); cursor: pointer; text-decoration: underline; }
+.signin footer { margin-top: 22px; font-size: 12.5px; color: var(--ink-soft); text-align: center; }
+
+/* ---- teacher dashboard ---- */
+.topbar { background: #fff; border-bottom: 1px solid var(--line); padding: 10px 24px;
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.topbar .spacer { flex: 1; }
+.layout { max-width: 1080px; margin: 0 auto; padding: 24px 20px 60px; }
+.classes { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 16px 0 20px; }
+.classes .chip { font: inherit; font-weight: 600; padding: 7px 14px; border-radius: 999px;
+  border: 1.5px solid var(--line); background: #fff; cursor: pointer; color: var(--ink); }
+.classes .chip[aria-pressed=true] { background: var(--primary); border-color: var(--primary); color: #fff; }
+.panel { padding: 20px 22px; margin-bottom: 18px; }
+.panel-head { display: flex; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.panel-head .grow { flex: 1; min-width: 220px; }
+.code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-weight: 600; letter-spacing: .08em; background: var(--primary-tint);
+  color: var(--primary-dark); padding: 2px 8px; border-radius: 6px; }
+.table-wrap { overflow-x: auto; margin-top: 14px; }
+table { border-collapse: collapse; width: 100%; }
+th { text-align: left; font-size: 12.5px; color: var(--ink-soft); font-weight: 600;
+  padding: 8px 10px; border-bottom: 1.5px solid var(--line); white-space: nowrap; }
+td { padding: 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+td.actions { white-space: nowrap; text-align: right; }
+.projects { display: flex; flex-direction: column; gap: 4px; }
+.projects a { text-decoration: none; font-weight: 600; }
+.projects a:hover { text-decoration: underline; }
+.projects .when { font-weight: 400; color: var(--ink-soft); font-size: 13px; margin-left: 6px; }
+.empty { text-align: center; padding: 34px 16px; color: var(--ink-soft); }
+.row-form { display: flex; gap: 8px; align-items: flex-end; flex-wrap: wrap; }
+.row-form > div { flex: 1; min-width: 200px; }
+.newpins { background: #fff8e8; border: 1.5px solid var(--accent); border-radius: 10px;
+  padding: 12px 14px; margin-top: 14px; }
+.cards { display: none; }
+
+@media print {
+  body { background: #fff; }
+  .topbar, .layout > :not(.cards) { display: none !important; }
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .cards .logincard { border: 1.5px dashed #999; border-radius: 10px; padding: 12px 14px;
+    break-inside: avoid; font-size: 13px; }
+  .cards .logincard b { font-size: 15px; }
+}
