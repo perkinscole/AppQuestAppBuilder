@@ -795,3 +795,6 @@ html body .aq-theme-btn { cursor: pointer; display: flex; align-items: center; g
 html body .aq-theme-btn::before { font-family: 'Material Icons'; font-size: 20px; line-height: 1; content: 'dark_mode'; }
 html.aq-dark body .aq-theme-btn::before { content: 'light_mode'; }
 html body .aq-theme-btn:focus-visible { outline: 3px solid var(--aq-accent); outline-offset: 2px; }
+html.aq-dark[data-aq-view="design"] body .ode-Designer-LeftColumn *:not(.ode-SimplePaletteItem):not(.ode-PaletteCategoryHeader):not(input) { background-color: transparent; }
+html.aq-dark[data-aq-view="design"] body .ode-Designer-LeftColumn input.gwt-TextBox + div { background-color: var(--aq-surface); }
+html.aq-dark body .ode-WorkColumns .gwt-Tree *:not(.gwt-TreeItem-selected):not(img) { background-color: transparent; }
