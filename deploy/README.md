@@ -42,7 +42,10 @@ The first build takes 15–30 minutes. When it finishes, open
 1. On the sign-in page choose **Teacher → Create account** and enter the
    sign-up code from `.env`. **The first teacher account becomes the site
    admin**, so create yours before sharing the address.
-2. In the teacher dashboard (`/teacher/`) create a class and add students.
+2. In the teacher dashboard (`/teacher/`) create a class and say how many students
+   to add. Each gets a made-up username (like `SwiftOtter42`); AppQuest never
+   asks for or stores students' real names, so keep your own list of who has
+   which username.
    The PINs are shown once; print the login cards or copy them down. A
    forgotten PIN is replaced with **New PIN**.
 3. Give students the class sign-in link shown on the dashboard.

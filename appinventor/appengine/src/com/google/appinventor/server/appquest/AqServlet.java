@@ -184,21 +184,17 @@ public class AqServlet extends HttpServlet {
       case "/api/students": {
         long classId = body.getLong("class");
         String code = ownedClass(teacher(req), classId);
-        JSONArray names = body.getJSONArray("names");
-        if (names.length() > 200) {
-          throw new ApiError(400, "Add at most 200 students at a time.");
+        // Students are never asked for, or stored under, their real names:
+        // every account gets a made-up username.
+        int count = body.optInt("count", 0);
+        if (count < 1 || count > 60) {
+          throw new ApiError(400, "Add between 1 and 60 students at a time.");
         }
         JSONArray created = new JSONArray();
-        for (int i = 0; i < names.length(); i++) {
-          String name = names.getString(i).trim();
-          if (name.isEmpty()) {
-            continue;
-          }
-          if (name.length() > 60) {
-            name = name.substring(0, 60);
-          }
+        for (int i = 0; i < count; i++) {
           String pin = AqDb.randomPin();
-          created.put(db.addStudent(classId, code, name, hash(pin)).put("pin", pin));
+          created.put(db.addStudent(classId, code, AqDb.randomNickname(), hash(pin))
+              .put("pin", pin));
         }
         return created;
       }
@@ -213,9 +209,6 @@ public class AqServlet extends HttpServlet {
         db.setPasswordHash(id, hash(pin));
         return new JSONObject().put("pin", pin);
       }
-      case "/api/student/rename":
-        db.renameStudent(ownedStudent(teacher(req), body.getLong("id")), text(body, "name", 60));
-        return ok();
       case "/api/student/delete":
         db.deleteStudent(ownedStudent(teacher(req), body.getLong("id")));
         AqAccess.invalidate();

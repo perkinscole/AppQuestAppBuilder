@@ -130,6 +130,25 @@ public final class AqDb {
     return sb.toString();
   }
 
+  private static final String[] NICK_FIRST = {
+      "Swift", "Brave", "Clever", "Sunny", "Lucky", "Mighty", "Jolly", "Cosmic", "Speedy",
+      "Quiet", "Bright", "Bold", "Calm", "Daring", "Eager", "Fuzzy", "Gentle", "Happy",
+      "Nimble", "Proud", "Rapid", "Shiny", "Silver", "Golden", "Witty", "Zippy", "Breezy",
+      "Crafty", "Dizzy", "Frosty", "Glowing", "Humble", "Icy", "Jazzy", "Keen", "Lively",
+      "Mellow", "Noble", "Peppy", "Quirky"};
+  private static final String[] NICK_SECOND = {
+      "Otter", "Falcon", "Panda", "Tiger", "Koala", "Dolphin", "Fox", "Owl", "Lynx", "Heron",
+      "Badger", "Beaver", "Bison", "Cobra", "Crane", "Eagle", "Gecko", "Hawk", "Ibis",
+      "Jaguar", "Lemur", "Moose", "Narwhal", "Orca", "Puffin", "Quail", "Raven", "Seal",
+      "Toucan", "Turtle", "Walrus", "Wombat", "Yak", "Zebra", "Comet", "Rocket", "Pixel",
+      "Robot", "Maple", "Pebble"};
+
+  /** A made-up name such as "SwiftOtter42", so accounts never carry a real one. */
+  public static String randomNickname() {
+    return NICK_FIRST[RANDOM.nextInt(NICK_FIRST.length)]
+        + NICK_SECOND[RANDOM.nextInt(NICK_SECOND.length)] + (10 + RANDOM.nextInt(90));
+  }
+
   public static String randomPin() {
     return String.format("%04d", RANDOM.nextInt(10000));
   }

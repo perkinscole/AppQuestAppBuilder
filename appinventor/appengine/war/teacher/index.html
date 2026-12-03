@@ -59,11 +59,12 @@
       <div class="panel-head">
         <div class="grow">
           <h3>Add students</h3>
-          <p class="muted" style="margin:4px 0 0">One name per line. Each student gets a username and a 4-digit PIN.</p>
+          <p class="muted" style="margin:4px 0 0">Each student gets a made-up username (like SwiftOtter42) and a 4-digit PIN. AppQuest never asks for or stores students' real names; keep your own list of who has which username.</p>
         </div>
       </div>
       <form id="add-form">
-        <textarea id="add-names" rows="4" placeholder="Maya R.&#10;Liam T.&#10;Sofia K."></textarea>
+        <label for="add-count" style="font-weight:800">How many students?</label>
+        <input type="number" id="add-count" min="1" max="60" value="1" required style="width:90px;margin-left:8px">
         <div style="margin-top:10px"><button class="btn primary" type="submit">Add students</button></div>
       </form>
       <div class="newpins hidden" id="newpins">
@@ -285,15 +286,15 @@
   };
   $('add-form').onsubmit = function (e) {
     e.preventDefault();
-    var names = $('add-names').value.split('\n').map(function (n) { return n.trim(); }).filter(Boolean);
-    if (!names.length) { return; }
+    var count = parseInt($('add-count').value, 10);
+    if (!(count >= 1 && count <= 60)) { return; }
     clearError();
     var button = e.target.querySelector('button');
     button.disabled = true;
     button.textContent = 'Adding…';
-    api('students', { 'class': current.id, names: names }).then(function (created) {
+    api('students', { 'class': current.id, count: count }).then(function (created) {
       lastCreated = created;
-      $('add-names').value = '';
+      $('add-count').value = 1;
       showNewPins();
       return loadStudents();
     }).catch(fail).then(function () { button.disabled = false; button.textContent = 'Add students'; });
