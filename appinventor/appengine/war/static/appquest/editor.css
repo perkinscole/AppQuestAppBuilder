@@ -22,7 +22,33 @@
   --aq-accent-edge: #e39a00;
   --aq-danger: #f0466a;
   --aq-danger-edge: #c22a4c;
+  --aq-text: #2b2550;
+  --aq-muted: #5d5880;
+  --aq-link: #4a2fc4;
+  --aq-surface: #fff;
+  --aq-canvas: #efecfa;
+  --aq-soft: #f1eefc;
+  --aq-line: #e3def5;
+  --aq-dot: #d5cdf2;
+  --aq-card-edge: #dcd5fa;
+  --aq-note: #fff6dc;
+  --aq-veil: rgba(255, 255, 255, .97);
   --aq-display: "Titan One", "Nunito", sans-serif;
+}
+
+html.aq-dark {
+  --aq-text: #f1eefc;
+  --aq-muted: #b3add6;
+  --aq-link: #c3b5ff;
+  --aq-surface: #221d3d;
+  --aq-canvas: #16132a;
+  --aq-soft: #302a55;
+  --aq-line: #3a3360;
+  --aq-dot: #2d2752;
+  --aq-card-edge: #0e0b1e;
+  --aq-note: #3b3212;
+  --aq-veil: rgba(34, 29, 61, .97);
+  --aq-primary-tint: #3d3178;
 }
 
 html body, html body .gwt-Label, html body .gwt-HTML, html body input, html body select,

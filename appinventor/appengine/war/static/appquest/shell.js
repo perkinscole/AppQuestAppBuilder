@@ -98,6 +98,27 @@
     if (ev.key === 'Escape') { root.classList.remove('aq-menu-open'); }
   });
 
+  // ---- light / dark -------------------------------------------------------
+  function setUpTheme() {
+    var dark = false;
+    try { dark = !!(window.AQBridge && window.AQBridge.dark && window.AQBridge.dark()); } catch (e) { /* not ready */ }
+    root.classList.toggle('aq-dark', dark);
+    var group = q('.ode-TopPanel .ode-TopToolbar > .left');
+    if (!group || !window.AQBridge || !window.AQBridge.setDark) { return; }
+    var b = q('.aq-theme-btn');
+    if (!b) {
+      b = make('div', { 'class': 'ode-TopPanelButton aq-theme-btn', role: 'button', tabindex: '0' });
+      var flip = function () { window.AQBridge.setDark(!root.classList.contains('aq-dark')); };
+      b.addEventListener('click', flip);
+      b.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); flip(); }
+      });
+      group.appendChild(b);
+    }
+    var label = dark ? 'Light mode' : 'Dark mode';
+    if (b.textContent !== label) { b.textContent = label; }
+  }
+
   // ---- right-hand tabs --------------------------------------------------
   var TABS = [['props', 'Change it'], ['parts', 'Parts'], ['files', 'Files']];
   function setTab(name) {
@@ -333,7 +354,7 @@
       // let the blocks workspace and the phone measure the new layout
       setTimeout(function () { window.dispatchEvent(new Event('resize')); }, 60);
     }
-    try { setUpHeader(v); setUpTabs(); setUpPalette(); setUpProps(v); setUpShared(v); }
+    try { setUpTheme(); setUpHeader(v); setUpTabs(); setUpPalette(); setUpProps(v); setUpShared(v); }
     catch (e) { if (window.console) { console.warn('AppQuest layout', e); } }
   }
   AQ.viewChanged = function () { setTimeout(apply, 0); setTimeout(apply, 250); };

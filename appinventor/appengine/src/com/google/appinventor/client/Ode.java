@@ -1472,10 +1472,6 @@ public class Ode implements EntryPoint {
    * @return true if the user has opted to use a dark theme, false otherwise
    */
   public static boolean getUserDarkThemeEnabled() {
-    // AppQuest has one look; the dark theme does not fit its editor layout.
-    if (true) {
-      return false;
-    }
     String override = Window.Location.getParameter("ui");
     if (override != null && override.contains("light")) {
       return false;
@@ -1881,7 +1877,8 @@ public class Ode implements EntryPoint {
       }
       return null;
     });
-    if (getShowUIPicker() && Ode.getUserNewLayout()) {
+    // AppQuest: no offer to go back to the classic style, which it does not have.
+    if (false && getShowUIPicker() && Ode.getUserNewLayout()) {
       TutorialPopup popup = new TutorialPopup(MESSAGES.neoWelcomeMessage(), () -> {
         setUserNewLayout(false);
         saveUserDesignSettings();

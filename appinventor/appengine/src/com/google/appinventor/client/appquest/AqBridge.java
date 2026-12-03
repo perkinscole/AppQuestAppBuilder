@@ -118,6 +118,17 @@ public final class AqBridge {
     return names;
   }
 
+  /** Whether the person has chosen the dark colours. */
+  private static boolean dark() {
+    return Ode.getUserDarkThemeEnabled();
+  }
+
+  /** Saves the light or dark choice and reloads the page so it takes effect. */
+  private static void setDark(boolean dark) {
+    Ode.setUserDarkThemeEnabled(dark);
+    Ode.saveUserDesignSettings();
+  }
+
   /** Which part of the editor is showing: projects, design, code or other. */
   private static String view() {
     Ode ode = Ode.getInstance();
@@ -259,6 +270,8 @@ public final class AqBridge {
       reconcileForm: $entry(@com.google.appinventor.client.appquest.AqBridge::reconcileForm(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)),
       formNames: $entry(@com.google.appinventor.client.appquest.AqBridge::formNames(Ljava/lang/String;)),
       view: $entry(@com.google.appinventor.client.appquest.AqBridge::view()),
+      dark: $entry(@com.google.appinventor.client.appquest.AqBridge::dark()),
+      setDark: $entry(@com.google.appinventor.client.appquest.AqBridge::setDark(Z)),
       selectedComponent: $entry(@com.google.appinventor.client.appquest.AqBridge::selectedComponent()),
       showBlocksFor: $entry(@com.google.appinventor.client.appquest.AqBridge::showBlocksFor(Ljava/lang/String;)),
       saveNow: $entry(@com.google.appinventor.client.appquest.AqBridge::saveNow()),
