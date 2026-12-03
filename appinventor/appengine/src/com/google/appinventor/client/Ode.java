@@ -1472,6 +1472,10 @@ public class Ode implements EntryPoint {
    * @return true if the user has opted to use a dark theme, false otherwise
    */
   public static boolean getUserDarkThemeEnabled() {
+    // AppQuest has one look; the dark theme does not fit its editor layout.
+    if (true) {
+      return false;
+    }
     String override = Window.Location.getParameter("ui");
     if (override != null && override.contains("light")) {
       return false;
@@ -1514,6 +1518,10 @@ public class Ode implements EntryPoint {
    * @return true if the user has opted to use the new UI, false otherwise
    */
   public static boolean getUserNewLayout() {
+    // AppQuest's editor layout is built on the neo style only.
+    if (true) {
+      return true;
+    }
     String override = Window.Location.getParameter("ui");
     if (override != null && override.contains("classic")) {
       return false;
