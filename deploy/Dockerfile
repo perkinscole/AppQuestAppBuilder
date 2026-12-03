@@ -13,7 +13,10 @@ RUN apt-get update \
 WORKDIR /src
 COPY . .
 ARG APPQUEST_VERSION=appquest
+# The build wants a signing key to exist. This one is a throwaway: at run time
+# the entrypoint makes the real key in /data, outside the image.
 RUN cd appinventor \
+ && ant MakeAuthKey \
  && ant -Dgit.build.version=${APPQUEST_VERSION} -Dgit.build.fingerprint=${APPQUEST_VERSION} noplay \
  && ant -f starter/build.xml \
  && mkdir -p /out/webapps /out/buildserver \
