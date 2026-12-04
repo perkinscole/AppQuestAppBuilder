@@ -1,8 +1,8 @@
-// AppQuest additions to App Inventor.
+// AppVenture additions to App Inventor.
 // Released under the Apache License, Version 2.0
 // http://www.apache.org/licenses/LICENSE-2.0
 //
-// Runs inside the editor page. It draws the AppQuest bar (who else is in the
+// Runs inside the editor page. It draws the AppVenture bar (who else is in the
 // project, the Share button, the teacher dashboard link) and keeps everyone
 // who has the same project open in step with each other.
 //
@@ -179,7 +179,7 @@
         return;
       }
       body.appendChild(copyField('Work together',
-        'Anyone signed in to AppQuest who opens this link can edit the project with you, live.',
+        'Anyone signed in to AppVenture who opens this link can edit the project with you, live.',
         info.editLink));
       body.appendChild(copyField('Show your work',
         'People who open this link can look at the project but cannot change it.',
@@ -280,7 +280,7 @@
     try {
       asRemote(workspace, function () { event.run(true); });
     } catch (x) {
-      if (window.console) { console.warn('AppQuest: could not apply a change from someone else', x); }
+      if (window.console) { console.warn('AppVenture: could not apply a change from someone else', x); }
     }
   }
 
@@ -291,7 +291,7 @@
         bridge.applyDesignerOp(room.projectId, msg.form, op[0], op[1], op[2], op[3], op[4]);
       });
     } catch (x) {
-      if (window.console) { console.warn('AppQuest: could not apply a Designer change', x); }
+      if (window.console) { console.warn('AppVenture: could not apply a Designer change', x); }
     }
   }
 
@@ -508,7 +508,7 @@
           replaceBlocks(workspace, state.bky, state.scm);
         }
       } catch (x) {
-        if (window.console) { console.warn('AppQuest: could not sync ' + form, x); }
+        if (window.console) { console.warn('AppVenture: could not sync ' + form, x); }
       }
     });
     r.synced = true;

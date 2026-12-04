@@ -52,7 +52,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!--meta name="gwt:property" content="locale=en_US"-->
     <!-- Title is set at runtime. -->
-    <title>AppQuest</title>
+    <title>AppVenture</title>
     <link rel="icon" type="image/svg+xml" href="/static/appquest/logo.svg">
     <% if (!gatag.isEmpty()) { %>
     <!-- Google Analytics. -->
@@ -82,7 +82,7 @@
     <link type="text/css" rel="stylesheet" href="static/css/nano.min.css">
     <noscript>
       <div class="floatingBox">
-        <h2> AppQuest needs JavaScript enabled to run.</h2>
+        <h2> AppVenture needs JavaScript enabled to run.</h2>
       </div>
     </noscript>
     <script type="text/javascript" src="<%=translation%>"></script>
@@ -92,7 +92,7 @@
   <body class="gwt-bodyRob">
     <div class="floatingBox" style="display:none" id="unsupported">
       <h2> Your browser might not be compatible. </h2>
-      To use AppQuest, you must use a compatible browser.<br>
+      To use AppVenture, you must use a compatible browser.<br>
       Currently the supported browsers are:
       <ul>
         <li> Google Chrome 55+ </li>
@@ -128,7 +128,7 @@
     <script type="text/javascript" src="static/js/workspace-multiselect-pr154-4ae05c1.min.js"></script>
     <script type="text/javascript" src="<%= odeBase %>ode/cdnok.js"></script>
     <script type="text/javascript" src="static/js/jszip.min.js"></script>
-    <!-- AppQuest: collaboration bar and live editing. Must load before the editor. -->
+    <!-- AppVenture: collaboration bar and live editing. Must load before the editor. -->
     <script type="text/javascript" src="static/appquest/appquest.js"></script>
     <script type="text/javascript" src="<%= odeBase %>ode/ode.nocache.js"></script>
     <script type="text/javascript" src="static/js/blockly-field-colour-13.4.0.min.js"></script>

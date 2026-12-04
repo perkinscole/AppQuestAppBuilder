@@ -1,6 +1,6 @@
 <%@page contentType="text/html" pageEncoding="UTF-8" session="false" %>
 <%@page import="org.apache.commons.lang3.StringEscapeUtils"%>
-<%-- AppQuest sign-in page. The forms talk to AqServlet (/aq/auth/...). --%>
+<%-- AppVenture sign-in page. The forms talk to AqServlet (/aq/auth/...). --%>
 <%
    String error = StringEscapeUtils.escapeHtml4(request.getParameter("error"));
 %>
@@ -10,13 +10,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
-  <title>Sign in · AppQuest</title>
+  <title>Sign in · AppVenture</title>
   <link rel="icon" href="/static/appquest/logo.svg">
   <link rel="stylesheet" href="/static/appquest/aq.css">
 </head>
 <body>
 <main class="signin">
-  <span class="brand"><img src="/static/appquest/logo.svg" alt="">AppQuest</span>
+  <span class="brand"><img src="/static/appquest/logo.svg" alt="">AppVenture</span>
   <p class="tagline">Build real phone apps, together.</p>
 
   <div class="card">
@@ -67,7 +67,7 @@
     <div class="error<%= error == null ? " hidden" : "" %>" id="error" role="alert"><%= error == null ? "" : error %></div>
   </div>
 
-  <footer>AppQuest is built on <a href="https://appinventor.mit.edu" target="_blank"
+  <footer>AppVenture is built on <a href="https://appinventor.mit.edu" target="_blank"
     rel="noopener">MIT App Inventor</a>, open source under the Apache 2.0 license.</footer>
 </main>
 <script>
@@ -107,7 +107,7 @@
       if (r.ok) { location.href = destination(role); return; }
       throw new Error(r.data.error || 'Could not sign in.');
     }).catch(function (e) {
-      $('error').textContent = e.message || 'Could not reach AppQuest. Check your connection.';
+      $('error').textContent = e.message || 'Could not reach AppVenture. Check your connection.';
       $('error').classList.remove('hidden');
       button.disabled = false;
     });

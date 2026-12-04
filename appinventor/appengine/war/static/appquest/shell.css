@@ -798,3 +798,69 @@ html body .aq-theme-btn:focus-visible { outline: 3px solid var(--aq-accent); out
 html.aq-dark[data-aq-view="design"] body .ode-Designer-LeftColumn *:not(.ode-SimplePaletteItem):not(.ode-PaletteCategoryHeader):not(input) { background-color: transparent; }
 html.aq-dark[data-aq-view="design"] body .ode-Designer-LeftColumn input.gwt-TextBox + div { background-color: var(--aq-surface); }
 html.aq-dark body .ode-WorkColumns .gwt-Tree *:not(.gwt-TreeItem-selected):not(img) { background-color: transparent; }
+
+/* ================= project page toolbar ================= */
+html body .ode-Project-FlexColumn > .ya-Toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 18px 14px;
+  border: 0;
+  background: transparent;
+  flex-wrap: wrap;
+}
+html body .ode-Project-FlexColumn > .ya-Toolbar > .left,
+html body .ode-Project-FlexColumn > .ya-Toolbar > .center,
+html body .ode-Project-FlexColumn > .ya-Toolbar > .right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0; padding: 0; }
+html body .ode-Project-FlexColumn > .ya-Toolbar > .left { flex: 1 1 auto; }
+html body .ode-Project-FlexColumn > .ya-Toolbar > .center:empty { display: none; }
+html body .ode-Project-FlexColumn > .ya-Toolbar .ya-ProjectName {
+  font-family: var(--aq-display);
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1;
+  color: var(--aq-text);
+  padding: 0 10px 0 0;
+  margin: 0;
+}
+html body .ode-Project-FlexColumn > .ya-Toolbar .ode-ProjectListButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  box-sizing: border-box;
+  margin: 0 0 4px;
+  padding: 0 14px;
+  border-radius: 11px;
+  font-size: 14.5px;
+  line-height: 1;
+  white-space: nowrap;
+}
+html body .ode-Project-FlexColumn > .ya-Toolbar .ode-ProjectListButton .material-icons { font-size: 20px; line-height: 1; margin: 0; }
+html body .ode-Project-FlexColumn > .ya-Toolbar .ode-ProjectListButton .html-face { display: inline-flex; align-items: center; gap: 6px; }
+html body .ode-Project-FlexColumn > .ya-Toolbar .ode-ProjectListButton.aq-quiet {
+  background-color: var(--aq-surface);
+  color: var(--aq-text);
+  box-shadow: 0 4px 0 var(--aq-card-edge);
+}
+html body .ode-Project-FlexColumn > .ya-Toolbar .ode-ProjectListButton.aq-quiet:active { box-shadow: 0 1px 0 var(--aq-card-edge); }
+html body .ode-Project-FlexColumn > .ya-Toolbar .ode-ProjectListButton.aq-new {
+  background-color: var(--aq-accent);
+  color: var(--aq-ink);
+  box-shadow: 0 4px 0 var(--aq-accent-edge);
+  padding: 0 18px 0 14px;
+}
+html body .ode-Project-FlexColumn > .ya-Toolbar .ode-ProjectListButton.aq-new:active { box-shadow: 0 1px 0 var(--aq-accent-edge); }
+html body .ode-Project-FlexColumn > .ya-Toolbar .ode-ProjectListButton[class*="-disabled"] { opacity: .45; cursor: default; }
+html[data-aq-view="projects"] body { background-color: var(--aq-canvas); }
+html body .ode-Project-FlexColumn > .ya-Toolbar .ode-ProjectListButton.aq-quiet { background-color: var(--aq-soft); }
+html[data-aq-view="projects"] body .ode-ProjectRowList > div .ode-ProjectNameLabel { color: var(--aq-text); }
+html[data-aq-view="projects"] body .ode-ProjectHeaderRow { padding-left: 4px; }
+/* one typeface for every button and menu */
+html body .ode-TopPanelButton, html body .ode-TopPanelButton *,
+html body .ode-ProjectListButton, html body .ode-ProjectListButton .html-face,
+html body .ode-TextButton, html body .ode-TextButton .html-face,
+html body .ode-ContextMenuItem, html body .ya-ProjectName { font-family: "Nunito", Helvetica, Arial, sans-serif; }
+html body .ode-TopPanelButton .material-icons, html body .ode-ProjectListButton .material-icons,
+html body .ode-TextButton .material-icons, html body .ode-TopPanelButton i { font-family: 'Material Icons'; }
+html body .aq-header .ya-ProjectName, html body .ode-Project-FlexColumn > .ya-Toolbar .ya-ProjectName { font-family: var(--aq-display); }

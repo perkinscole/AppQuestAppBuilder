@@ -1,6 +1,6 @@
-# How AppQuest differs from MIT App Inventor
+# How AppVenture differs from MIT App Inventor
 
-AppQuest is MIT App Inventor with a small set of additions. Upstream code is
+AppVenture is MIT App Inventor with a small set of additions. Upstream code is
 touched in as few places as possible so that pulling in new App Inventor
 releases stays practical.
 
@@ -60,7 +60,7 @@ so the server refuses writes no matter what the page does.
 - Every browser still auto-saves as usual; the last save wins. Two people
   editing the *same* property or block at the same instant will end with one
   of the two values.
-- The hub lives in memory, so AppQuest must run as a single server process.
+- The hub lives in memory, so AppVenture must run as a single server process.
 
 Client code: `war/static/appquest/appquest.js` (the bar, Share dialog and
 network code) and `client/appquest/AqBridge.java` (the hooks into the GWT

@@ -2727,7 +2727,7 @@ public class PostgreSQLStorageIo implements StorageIo {
     boolean ok = false;
     final String SPLASH_CONFIG_KEY = "splash_config";
     final int DEFAULT_VERSION = 0;
-    final String DEFAULT_CONTENT = "<b>Welcome to AppQuest</b>";
+    final String DEFAULT_CONTENT = "<b>Welcome to AppVenture</b>";
     final int DEFAULT_WIDTH = 350;
     final int DEFAULT_HEIGHT = 100;
 

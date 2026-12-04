@@ -16,27 +16,35 @@
     <g:Label text="{messages.trashButton}" styleName="ya-ProjectName" visible="false"
              ui:field="trashLabel"/>
     <ai:ToolbarItem name="New" caption="{messages.newProjectButton}" icon='add' ui:field="newProjectItem"
-                    align="left" styleName="ode-ProjectListButton bleft">
+                    align="left" styleName="ode-ProjectListButton aq-new">
       <actions:NewProjectAction/>
     </ai:ToolbarItem>
-    <ai:ToolbarItem name="ImportProject" icon="file_open" align="left"
-                    styleName="ode-ProjectListButton bcenter" tooltip="{messages.importProjectMenuItem}">
+    <ai:ToolbarItem name="ImportProject" caption="Import" icon="file_open" align="left"
+                    styleName="ode-ProjectListButton aq-quiet" tooltip="{messages.importProjectMenuItem}">
       <actions:ImportProjectAction/>
     </ai:ToolbarItem>
-    <ai:ToolbarItem name="ImportTemplate" icon="cloud_download" align="left"
-                    styleName="ode-ProjectListButton bcenter" tooltip="{messages.importTemplateButton}">
+    <ai:ToolbarItem name="ImportTemplate" caption="Templates" icon="cloud_download" align="left"
+                    styleName="ode-ProjectListButton aq-quiet" tooltip="{messages.importTemplateButton}">
       <actions:ImportTemplateAction/>
     </ai:ToolbarItem>
-    <ai:ToolbarItem name="Folder" icon="create_new_folder" ui:field="newFolderItem" align="left"
-                    styleName="ode-ProjectListButton bright" tooltip="{messages.newProjectFolderMenuItem}">
+    <ai:ToolbarItem name="Folder" caption="New folder" icon="create_new_folder" ui:field="newFolderItem" align="left"
+                    styleName="ode-ProjectListButton aq-quiet" tooltip="{messages.newProjectFolderMenuItem}">
       <actions:NewFolderAction/>
     </ai:ToolbarItem>
-    <ai:ToolbarItem name="Move" caption='{messages.moveProjectButton}' icon='drive_file_move' align="center"
-                    styleName="ode-ProjectListButton inline bleft" tooltip="{messages.moveProjectMenuItem}">
+    <ai:ToolbarItem name="Login to Gallery" caption="{messages.galleryTabName}" icon='key' align="left"
+        styleName="ode-ProjectListButton aq-quiet" tooltip="{messages.loginToGallery}" visible="false">
+      <actions:LoginToGalleryAction/>
+    </ai:ToolbarItem>
+    <ai:ToolbarItem name="Send to Gallery" caption="{messages.publishButton}" icon='public' align="left"
+        styleName="ode-ProjectListButton aq-quiet" tooltip="{messages.publishToGalleryButton}" visible="false">
+      <actions:SendToGalleryAction/>
+    </ai:ToolbarItem>
+    <ai:ToolbarItem name="Move" caption='{messages.moveProjectButton}' icon='drive_file_move' align="right"
+                    styleName="ode-ProjectListButton aq-quiet" tooltip="{messages.moveProjectMenuItem}">
       <actions:MoveProjectsAction/>
     </ai:ToolbarItem>
-    <ai:DropDownButton name="Export" caption="{messages.exportButton}" icon="file_download" align="center"
-                       styleName="ode-ProjectListButton inline bcenter">
+    <ai:DropDownButton name="Export" caption="{messages.exportButton}" icon="file_download" align="right"
+                       styleName="ode-ProjectListButton aq-quiet">
       <ai:DropDownItem name="ExportProject" caption="{messages.exportProjectMenuItem}">
         <actions:ExportProjectAction/>
       </ai:DropDownItem>
@@ -44,34 +52,26 @@
         <actions:ExportAllProjectsAction/>
       </ai:DropDownItem>
     </ai:DropDownButton>
-    <ai:ToolbarItem name="Login to Gallery" caption="{messages.galleryTabName}" icon='key' align="center"
-        styleName="ode-ProjectListButton inline bright" tooltip="{messages.loginToGallery}" visible="false">
-      <actions:LoginToGalleryAction/>
-    </ai:ToolbarItem>
-    <ai:ToolbarItem name="Send to Gallery" caption="{messages.publishButton}" icon='public' align="center"
-        styleName="ode-ProjectListButton inline bright" tooltip="{messages.publishToGalleryButton}" visible="false">
-      <actions:SendToGalleryAction/>
-    </ai:ToolbarItem>
-    <ai:ToolbarItem name="Restore" icon="restore" tooltip="{messages.restoreProjectButton}" align="right"
-                    styleName="ode-ProjectListButton inline bleft">
+    <ai:ToolbarItem name="Restore" caption="Restore" icon="restore" tooltip="{messages.restoreProjectButton}" align="right"
+                    styleName="ode-ProjectListButton aq-quiet">
       <actions:RestoreProjectAction/>
     </ai:ToolbarItem>
-    <ai:ToolbarItem name="Projects" icon="inventory" align="right" styleName="ode-ProjectListButton inline bcenter"
-                    tooltip="{messages.projectMenuItem}">
-      <actions:SwitchToProjectAction/>
-    </ai:ToolbarItem>
-    <ai:ToolbarItem name="Trash" icon='folder_delete' tooltip="{messages.viewTrashButton}"
-                    align="right" styleName="ode-ProjectListButton inline bleft">
-      <actions:TrashAction/>
-    </ai:ToolbarItem>
-    <ai:ToolbarItem name="Delete" icon='delete' align="right" styleName="ode-ProjectListButton danger bright"
+    <ai:ToolbarItem name="Delete" caption="Delete" icon='delete' align="right" styleName="ode-ProjectListButton danger"
                     tooltip="{messages.deleteProjectButton}">
       <actions:DeleteAction/>
     </ai:ToolbarItem>
-    <ai:ToolbarItem name="Delete From Trash" icon='delete_forever'
-                    align="right" styleName="ode-ProjectListButton danger bright"
+    <ai:ToolbarItem name="Delete From Trash" caption="Delete forever" icon='delete_forever'
+                    align="right" styleName="ode-ProjectListButton danger"
                     tooltip="{messages.deleteFromTrashButton}">
       <actions:DeleteForeverProjectAction/>
+    </ai:ToolbarItem>
+    <ai:ToolbarItem name="Trash" caption="Trash" icon='folder_delete' tooltip="{messages.viewTrashButton}"
+                    align="right" styleName="ode-ProjectListButton aq-quiet aq-trash">
+      <actions:TrashAction/>
+    </ai:ToolbarItem>
+    <ai:ToolbarItem name="Projects" caption="Back to projects" icon="inventory" align="right" styleName="ode-ProjectListButton aq-quiet"
+                    tooltip="{messages.projectMenuItem}">
+      <actions:SwitchToProjectAction/>
     </ai:ToolbarItem>
 
   </ai:Toolbar>

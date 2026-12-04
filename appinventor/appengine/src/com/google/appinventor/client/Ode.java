@@ -1898,6 +1898,10 @@ public class Ode implements EntryPoint {
    * then return false so they do not see it again. Return true to show it
    */
   private boolean shouldShowWelcomeDialog() {
+    // AppVenture opens straight into the work: no welcome pop-up.
+    if (true) {
+      return false;
+    }
     if (splashConfig.version == 0) {   // Never show splash if version is 0
       return false;             // Check first to avoid others unnecessary calls
     }

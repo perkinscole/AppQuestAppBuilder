@@ -1,6 +1,6 @@
-# AppQuest
+# AppVenture
 
-AppQuest is a classroom app builder based on
+AppVenture is a classroom app builder based on
 [MIT App Inventor](https://appinventor.mit.edu). It keeps everything App
 Inventor does (drag-and-drop screens, blocks, live testing on a phone, APK
 export) and adds what a class needs:
@@ -20,7 +20,7 @@ export) and adds what a class needs:
 To put it on a server see [deploy/README.md](deploy/README.md). How it is
 built is described in [docs/APPQUEST.md](docs/APPQUEST.md).
 
-AppQuest is not affiliated with or endorsed by MIT. The rest of this file is
+AppVenture is not affiliated with or endorsed by MIT. The rest of this file is
 the upstream MIT App Inventor README; it applies to building from source.
 
 ---

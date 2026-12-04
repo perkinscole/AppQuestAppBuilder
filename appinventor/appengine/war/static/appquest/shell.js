@@ -1,5 +1,5 @@
-// AppQuest editor layout. Rearranges App Inventor's own controls into the
-// AppQuest layout (see shell.css). Nothing here replaces editor behaviour:
+// AppVenture editor layout. Rearranges App Inventor's own controls into the
+// AppVenture layout (see shell.css). Nothing here replaces editor behaviour:
 // controls are only moved, labelled and shown or hidden, and everything is
 // re-applied on a timer so it survives the editor redrawing itself.
 (function () {
@@ -355,7 +355,7 @@
       setTimeout(function () { window.dispatchEvent(new Event('resize')); }, 60);
     }
     try { setUpTheme(); setUpHeader(v); setUpTabs(); setUpPalette(); setUpProps(v); setUpShared(v); }
-    catch (e) { if (window.console) { console.warn('AppQuest layout', e); } }
+    catch (e) { if (window.console) { console.warn('AppVenture layout', e); } }
   }
   AQ.viewChanged = function () { setTimeout(apply, 0); setTimeout(apply, 250); };
   setInterval(apply, 1000);

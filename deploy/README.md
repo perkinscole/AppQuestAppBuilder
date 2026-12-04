@@ -1,6 +1,6 @@
-# Hosting AppQuest
+# Hosting AppVenture
 
-AppQuest runs as three containers on one Linux server: the app (web server
+AppVenture runs as three containers on one Linux server: the app (web server
 plus the build server that makes APK files), a PostgreSQL database, and
 Caddy, which handles HTTPS.
 
@@ -43,7 +43,7 @@ The first build takes 15–30 minutes. When it finishes, open
    sign-up code from `.env`. **The first teacher account becomes the site
    admin**, so create yours before sharing the address.
 2. In the teacher dashboard (`/teacher/`) create a class and say how many students
-   to add. Each gets a made-up username (like `SwiftOtter42`); AppQuest never
+   to add. Each gets a made-up username (like `SwiftOtter42`); AppVenture never
    asks for or stores students' real names, so keep your own list of who has
    which username.
    The PINs are shown once; print the login cards or copy them down. A

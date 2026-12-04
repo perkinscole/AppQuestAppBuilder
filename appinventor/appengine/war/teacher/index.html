@@ -1,16 +1,16 @@
 <!doctype html>
-<!-- AppQuest teacher dashboard. Talks to AqServlet under /aq/api/. -->
+<!-- AppVenture teacher dashboard. Talks to AqServlet under /aq/api/. -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Teacher dashboard · AppQuest</title>
+  <title>Teacher dashboard · AppVenture</title>
   <link rel="icon" href="/static/appquest/logo.svg">
   <link rel="stylesheet" href="/static/appquest/aq.css">
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="/teacher/"><img src="/static/appquest/logo.svg" alt="">AppQuest</a>
+  <a class="brand" href="/teacher/"><img src="/static/appquest/logo.svg" alt="">AppVenture</a>
   <span class="muted">Teacher dashboard</span>
   <span class="spacer"></span>
   <span id="who" class="muted"></span>
@@ -59,7 +59,7 @@
       <div class="panel-head">
         <div class="grow">
           <h3>Add students</h3>
-          <p class="muted" style="margin:4px 0 0">Each student gets a made-up username (like SwiftOtter42) and a 4-digit PIN. AppQuest never asks for or stores students' real names; keep your own list of who has which username.</p>
+          <p class="muted" style="margin:4px 0 0">Each student gets a made-up username (like SwiftOtter42) and a 4-digit PIN. AppVenture never asks for or stores students' real names; keep your own list of who has which username.</p>
         </div>
       </div>
       <form id="add-form">
@@ -260,7 +260,7 @@
     lastCreated.forEach(function (s) {
       box.appendChild(el('div', { 'class': 'logincard' }, [
         el('b', { text: s.name }), el('br'),
-        document.createTextNode('AppQuest: ' + location.host), el('br'),
+        document.createTextNode('AppVenture: ' + location.host), el('br'),
         document.createTextNode('Class code: ' + current.code), el('br'),
         document.createTextNode('Username: ' + s.username), el('br'),
         document.createTextNode('PIN: ' + s.pin)

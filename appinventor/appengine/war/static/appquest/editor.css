@@ -70,7 +70,7 @@ html body .ode-TopPanel {
   padding: 0 10px;
   overflow: visible;
 }
-html body .ode-TopPanel .ode-Logo { margin: 0 0 0 4px; }
+html body .ode-TopPanel .ode-Logo { margin: 0 0 0 4px; width: 200px; }
 html body .ode-TopPanelButton,
 html body .ode-TopPanel .ActionDropDown-Default,
 html body .ode-TopPanel .ActionDropDown-Options {
