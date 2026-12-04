@@ -142,6 +142,47 @@ td .code { background: var(--primary-tint); color: var(--primary-edge); }
   padding: 12px 16px; margin-top: 14px; }
 .cards { display: none; }
 
+/* ---- flat look, matching the editor (focus.css) ---- */
+:root { --bg: #f4f2fb; --display: "Inter", system-ui, sans-serif; --line: #e3def5; --bar: #2b2550; }
+body { background-image: none; }
+h1, h2, h3 { font-weight: 700; letter-spacing: -0.01em; }
+.brand { color: var(--ink); text-shadow: none; font-weight: 700; }
+.card { border-radius: 14px; box-shadow: none; border: 1px solid var(--line); }
+input[type=text], input[type=password], input[type=email], textarea { border-width: 1.5px; border-radius: 9px;
+  font-weight: 500; }
+label { font-weight: 600; color: var(--ink-soft); font-size: 13.5px; }
+.btn, .btn.small { border-radius: 9px; box-shadow: inset 0 0 0 1.5px var(--line); margin-bottom: 0;
+  top: 0; font-weight: 600; transition: background-color .12s, filter .12s; }
+.btn:active, .btn.small:active { top: 0; box-shadow: inset 0 0 0 1.5px var(--line); filter: brightness(.95); }
+.btn.primary, .btn.teal { --face: var(--primary); color: #fff; box-shadow: none; }
+.btn.primary:active, .btn.teal:active { box-shadow: none; }
+.signin .brand { font-size: 34px; }
+.signin .brand img { width: 48px; height: 48px; }
+.signin .tagline { color: var(--ink-soft); font-weight: 500; font-size: 16px; }
+.signin .card { padding: 22px 24px 24px; }
+.tabs { gap: 0; background: #f1eefc; border-radius: 10px; padding: 3px; }
+.tabs button, .tabs button[aria-selected=true] { box-shadow: none; top: 0; margin: 0; border-radius: 8px;
+  padding: 8px; background: transparent; color: var(--ink-soft); font-weight: 600; }
+.tabs button[aria-selected=true] { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(43, 37, 80, .2); }
+.signin form .btn { font-family: inherit; font-weight: 700; font-size: 16px; letter-spacing: 0; padding: 12px; }
+.signin footer, .signin footer a { color: var(--ink-soft); }
+.topbar { background: var(--bar); box-shadow: none; }
+.topbar .brand { color: #fff; }
+.topbar .muted { color: #c9c3ea; }
+.topbar .btn { --face: #443c78; color: #fff; box-shadow: none; }
+.layout > h1 { color: var(--ink); text-shadow: none; font-size: 28px; }
+.classes .chip, .classes .chip[aria-pressed=true] { box-shadow: inset 0 0 0 1.5px var(--line); top: 0; margin-bottom: 0;
+  border-radius: 9px; font-weight: 600; }
+.classes .chip[aria-pressed=true] { background: var(--ink); color: #fff; box-shadow: none; }
+.panel h2 { font-size: 20px; }
+.panel h3 { font-size: 17px; }
+th { border-bottom-width: 1px; font-weight: 600; }
+td { border-bottom-width: 1px; }
+.newpins { border-width: 1.5px; border-radius: 11px; }
+.error { border-radius: 9px; font-weight: 600; }
+input[type=number] { font: inherit; font-weight: 500; color: inherit; width: 110px; padding: 9px 12px;
+  border: 1.5px solid var(--line); border-radius: 9px; background: #fff; }
+
 @media (prefers-reduced-motion: reduce) { .btn, .chip, .tabs button { transition: none; } }
 
 @media print {
