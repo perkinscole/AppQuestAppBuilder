@@ -1,0 +1,172 @@
+/* AppVenture "Focus" pass. Loaded last. The earlier sheets give everything a
+   thick coloured bottom edge and a pastel fill; this layer flattens that so
+   the page reads as a few clear regions: one dark header, white panels with
+   hairlines, one accent colour, and amber kept for the single main action. */
+:root { --aq-display: "Nunito", sans-serif; --aq-bar: #2b2550; --aq-bar-btn: #443c78; --aq-bar-btn-hover: #554b92; }
+html.aq-dark { --aq-bar: #1a1630; --aq-bar-btn: #3a3266; --aq-bar-btn-hover: #4a4180; }
+
+/* headings: the same typeface as everything else, just heavier */
+html:root body .ya-ProjectName,
+html:root body .ode-PropertiesComponentName,
+html:root body .ode-DialogBox .Caption, html:root body .gwt-DialogBox .Caption,
+html:root body .ode-DialogBox .Caption *, html:root body .gwt-DialogBox .Caption *,
+html:root body .ode-headerTitle, html:root body .ode-tutorialsTitle,
+html:root #aq-shared h2, html:root #aq-empty h2 { font-family: var(--aq-display); font-weight: 900; letter-spacing: 0; }
+
+/* ---- every button: flat, one radius ---- */
+html:root body .ode-ProjectListButton,
+html:root body .ode-TextButton,
+html:root body .gwt-Button:not(.ode-SimpleMockComponent *),
+html:root body .ode-tutorialButton,
+html:root body .aq-dialog .aq-btn-quiet,
+html:root body .aq-dialog .aq-btn-danger,
+html:root #aq-share, html:root .aq-btn, html:root #aq-menu-btn,
+html:root #aq-empty button, html:root #aq-props-extra .aq-do button,
+html:root .aq-shared-card .aq-open, html:root .aq-confirm .aq-yes, html:root .aq-remove {
+  box-shadow: none !important;
+  border-radius: 9px;
+  margin-bottom: 0;
+  top: 0 !important;
+  transition: background-color .12s, filter .12s;
+}
+html:root body .ode-ProjectListButton.bleft { border-radius: 9px 0 0 9px; }
+html:root body .ode-ProjectListButton.bcenter, html:root body .ode-ProjectListButton.bmiddle { border-radius: 0; }
+html:root body .ode-ProjectListButton.bright { border-radius: 0 9px 9px 0; }
+html:root body .aq-dialog .aq-btn-quiet,
+html:root body .ode-Project-FlexColumn > .ya-Toolbar .ode-ProjectListButton.aq-quiet {
+  background: var(--aq-surface) !important;
+  box-shadow: inset 0 0 0 1.5px var(--aq-line) !important;
+  color: var(--aq-text) !important;
+}
+html:root body .aq-dialog .aq-btn-quiet:hover,
+html:root body .ode-Project-FlexColumn > .ya-Toolbar .ode-ProjectListButton.aq-quiet:hover { background: var(--aq-soft) !important; filter: none; }
+
+/* ---- header: one dark bar ---- */
+html:root body .aq-header,
+html:root body .ode-TopPanel {
+  background: var(--aq-bar);
+  box-shadow: none;
+  margin-bottom: 0;
+}
+html:root body .aq-header { padding: 8px 14px; }
+html:root[data-aq-view="projects"] body .ode-TopPanel { margin-bottom: 14px; }
+html:root body .aq-header .ya-ProjectName { font-size: 17px; font-weight: 800; }
+html:root body .aq-header .ode-ProjectListButton,
+html:root #aq-menu-btn,
+html:root body .aq-header #aq-share {
+  background: var(--aq-bar-btn);
+  color: #fff;
+  margin: 0;
+}
+html:root body .aq-header .ode-ProjectListButton:hover,
+html:root #aq-menu-btn:hover,
+html:root body .aq-header #aq-share:hover { background: var(--aq-bar-btn-hover); filter: none; }
+html:root body .aq-header .ode-ProjectListButton .material-icons,
+html:root body .aq-header .ode-ProjectListButton * { color: #fff; }
+html:root body .aq-header .ode-ProjectListButton[class*="-disabled"]:not(.aq-step) { opacity: .45; }
+/* the three steps: a plain switch, the current one white */
+html:root body .aq-header > .center { background: var(--aq-bar-btn); border-radius: 11px; padding: 4px; gap: 4px; }
+html:root body .aq-header .aq-step,
+html:root body .aq-header .aq-step:hover { background: transparent; border-radius: 8px; padding: 6px 16px 6px 8px; font-size: 14.5px; }
+html:root body .aq-header .aq-step:hover { background: rgba(255, 255, 255, .12); }
+html:root body .aq-header .aq-step::before { width: 20px; height: 20px; border-radius: 50%; background: rgba(255, 255, 255, .18); font-size: 12px; }
+html:root body .aq-header .aq-step[class*="-disabled"] { background: #fff; color: var(--aq-ink); }
+html:root body .aq-header .aq-step[class*="-disabled"] * { color: var(--aq-ink); }
+html:root body .aq-header .aq-step[class*="-disabled"]::before { background: var(--aq-ink); color: #fff; }
+/* the one main action in the bar */
+html:root body .aq-header #aq-share { background: var(--aq-accent); color: var(--aq-ink); padding: 7px 16px; }
+html:root body .aq-header #aq-share:hover { background: #ffd368; }
+html:root body .ode-TopPanelButton,
+html:root body .ode-TopPanel .ActionDropDown-Default,
+html:root body .ode-TopPanel .ActionDropDown-Options { background-color: var(--aq-bar-btn); border-radius: 9px; }
+html:root body .ode-TopPanelButton:hover,
+html:root body .ode-TopPanel .ActionDropDown-Default:hover,
+html:root body .ode-TopPanel .ActionDropDown-Options:hover { background-color: var(--aq-bar-btn-hover); }
+
+/* ---- parts: every tile the same ---- */
+html:root[data-aq-view="design"] body .ode-SimplePaletteItem,
+html:root[data-aq-view="design"] body .ode-SimplePaletteItem[data-aq-hue] {
+  --face: var(--aq-surface); --rim: transparent; --inkc: var(--aq-text);
+  background-color: var(--aq-surface);
+  border: 2px solid var(--aq-line);
+  border-radius: 11px;
+  box-shadow: none;
+  color: var(--aq-text);
+  min-height: 70px;
+}
+html:root[data-aq-view="design"] body .ode-SimplePaletteItem:hover { border-color: var(--aq-primary); background-color: var(--aq-soft); filter: none; }
+html:root[data-aq-view="design"] body .ode-SimplePaletteItem-Selected { outline: 0; border-color: var(--aq-primary); background-color: var(--aq-primary-tint) !important; }
+html:root[data-aq-view="design"] body .ode-SimplePaletteItem .material-icons,
+html:root[data-aq-view="design"] body .ode-SimplePaletteItem-icon { color: var(--aq-link); }
+html:root[data-aq-view="design"] body .ode-SimplePaletteItem-caption { color: var(--aq-text); font-weight: 700; }
+/* the group you have open: tinted, not filled */
+html:root[data-aq-view="design"] body .ode-PaletteCategory.aq-open > .ode-PaletteCategoryHeader {
+  background: var(--aq-primary-tint);
+  color: var(--aq-link);
+  box-shadow: none;
+}
+html:root[data-aq-view="design"] body .ode-PaletteCategory.aq-open > .ode-PaletteCategoryHeader * { color: inherit; }
+html:root[data-aq-view="design"] body .ode-PaletteCategoryHeader { border-radius: 10px; color: var(--aq-muted); }
+
+/* ---- right panel: underlined tabs, hairlines ---- */
+html:root[data-aq-view="design"] #aq-tabs { padding: 0; gap: 0; border-left: 1px solid var(--aq-line); border-bottom: 1px solid var(--aq-line); }
+html:root #aq-tabs button { border-radius: 0; padding: 13px 0 10px; border-bottom: 3px solid transparent; background: transparent; }
+html:root #aq-tabs button[aria-selected="true"] { background: transparent; border-bottom-color: var(--aq-primary); color: var(--aq-text); }
+html:root body .ode-PropertiesComponentName { font-size: 17px; }
+html:root body .aq-col-props .ode-PropertyLabel { font-size: 13px; font-weight: 700; color: var(--aq-muted); }
+html:root body .aq-col-props .ode-PropertyRow { padding: 6px 8px 8px; }
+html:root body .aq-col-props input.ode-PropertyEditor[type="text"],
+html:root body .aq-col-props .ode-PropertyEditor input[type="text"],
+html:root body .aq-col-props textarea.ode-PropertyEditor,
+html:root body .aq-col-props .ode-ColorChoicePropertyEditor,
+html:root body .aq-col-props .ode-ChoicePropertyEditor { border: 2px solid var(--aq-line); border-radius: 9px; min-height: 36px; box-shadow: none; }
+html:root #aq-props-extra .aq-do { background: var(--aq-soft); border-radius: 11px; }
+html:root #aq-props-extra .aq-do button { background: var(--aq-primary); color: #fff; }
+
+/* ---- phone preview bar ---- */
+html:root[data-aq-view="design"] body .ode-SimpleFormDesignerToolbar { box-shadow: none; border: 1px solid var(--aq-line); border-radius: 11px; padding: 5px 10px; }
+html:root[data-aq-view="design"] body .ode-SimpleFormDesignerToolbar select.gwt-ListBox { border: 0; background-color: var(--aq-soft); border-radius: 8px; height: 30px; }
+
+/* ---- code: block groups keep their block colour, without the bevel ---- */
+html:root[data-aq-view="code"] body .aq-col-tree [data-aq-row="blk"] .gwt-TreeItem,
+html:root[data-aq-view="code"] body .aq-col-tree [data-aq-row="part"] .gwt-TreeItem { box-shadow: none; border-radius: 9px; padding: 8px 12px; font-size: 14.5px; }
+html:root[data-aq-view="code"] body .aq-col-tree [data-aq-row="blk"],
+html:root[data-aq-view="code"] body .aq-col-tree [data-aq-row="part"],
+html:root[data-aq-view="code"] body .aq-col-tree table[data-aq-row="part"],
+html:root[data-aq-view="code"] body .aq-col-tree table[data-aq-row="blk"] { margin-bottom: 5px !important; }
+html:root[data-aq-view="code"] body .aq-col-tree [data-aq-row="part"] .gwt-TreeItem { background: var(--aq-surface); box-shadow: inset 0 0 0 2px var(--aq-line); }
+html:root[data-aq-view="code"] body .aq-col-tree [data-aq-row="part"] .gwt-TreeItem-selected { box-shadow: inset 0 0 0 2px var(--aq-primary); }
+
+/* ---- projects page ---- */
+html:root body .ode-Project-FlexColumn > .ya-Toolbar .ode-ProjectListButton.aq-new { background: var(--aq-accent); color: var(--aq-ink); }
+html:root body .ode-Project-FlexColumn > .ya-Toolbar .ya-ProjectName { font-size: 24px; }
+html:root[data-aq-view="projects"] body .ode-ProjectTable > .ode-ProjectRowList > div,
+html:root .aq-shared-card, html:root #aq-empty {
+  box-shadow: none;
+  border: 1.5px solid var(--aq-line);
+  border-radius: 14px;
+}
+html:root .aq-shared-card:hover { top: 0; box-shadow: none; border-color: var(--aq-primary); }
+html:root[data-aq-view="projects"] body .ode-ProjectTable > .ode-ProjectRowList > div:hover { border-color: var(--aq-primary); }
+html:root[data-aq-view="projects"] body .ode-ProjectTable > .ode-ProjectRowList > div::before,
+html:root .aq-shared-wrap .aq-thumb, html:root .aq-shared-wrap:nth-child(n) .aq-thumb { background-color: var(--aq-soft); }
+html:root #aq-empty h2 { font-size: 26px; }
+html:root #aq-empty button { min-height: 46px; font-size: 16px; }
+
+/* ---- pop-up boxes: white, a plain title, a soft shadow ---- */
+html:root body .ode-DialogBox, html:root body .gwt-DialogBox { border-radius: 14px; box-shadow: 0 18px 50px rgba(29, 25, 54, .35); }
+html:root body .ode-DialogBox .Caption, html:root body .gwt-DialogBox .Caption,
+html:root body .ode-DialogBox .Caption *, html:root body .gwt-DialogBox .Caption * { background: var(--aq-surface); color: var(--aq-text); }
+html:root body .aq-dialog .Caption { padding: 18px 22px 2px; font-size: 19px; }
+html:root body .aq-dialog .dialogContent { padding-top: 12px; }
+html:root body .gwt-MenuBar-vertical, html:root body .ode-ContextMenu { box-shadow: 0 10px 30px rgba(29, 25, 54, .25); border-radius: 11px; }
+html:root body .ode-Project-FlexColumn > .ya-Toolbar .ya-ProjectName { font-weight: 900 !important; }
+html:root body .aq-header .ya-ProjectName { font-weight: 800 !important; }
+/* toolbar buttons that can't be used yet: plainly greyed out */
+html:root body .ode-Project-FlexColumn > .ya-Toolbar .ode-ProjectListButton[class*="-disabled"] {
+  background: var(--aq-surface) !important;
+  box-shadow: inset 0 0 0 1.5px var(--aq-line) !important;
+  color: var(--aq-muted) !important;
+  opacity: .55;
+}
+html:root body .ode-Project-FlexColumn > .ya-Toolbar .ode-ProjectListButton[class*="-disabled"] * { color: var(--aq-muted) !important; }

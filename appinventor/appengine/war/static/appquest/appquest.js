@@ -639,6 +639,10 @@
   shellCss.rel = 'stylesheet';
   shellCss.href = 'static/appquest/shell.css';
   (document.body || document.documentElement).appendChild(shellCss);
+  var focusCss = document.createElement('link');
+  focusCss.rel = 'stylesheet';
+  focusCss.href = 'static/appquest/focus.css';
+  (document.body || document.documentElement).appendChild(focusCss);
   var shellJs = document.createElement('script');
   shellJs.src = 'static/appquest/shell.js';
   document.head.appendChild(shellJs);
