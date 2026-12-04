@@ -38,7 +38,7 @@ public interface OdeMessages extends Messages, ComponentTranslations {
   @Description("Text on \"Dismiss\" button.")
   String dismissButton();
 
-  @DefaultMessage("Old name:")
+  @DefaultMessage("Name now:")
   @Description("Label next to the old name in a rename dialog")
   String oldNameLabel();
 
@@ -111,15 +111,15 @@ public interface OdeMessages extends Messages, ComponentTranslations {
   @Description("Error given if project contains extensions")
   String HasExtensionError();
 
-  @DefaultMessage("Show Warnings")
+  @DefaultMessage("Show warnings")
   @Description("Text on Toggle Warning Button")
   String showWarnings();
 
-  @DefaultMessage("Hide Warnings")
+  @DefaultMessage("Hide warnings")
   @Description("Text on Toggle Warning Button")
   String hideWarnings();
 
-  @DefaultMessage("Upload File...")
+  @DefaultMessage("Add a file")
   @Description("Text on \"Add...\" button")
   String addButton();
 
@@ -181,8 +181,7 @@ public interface OdeMessages extends Messages, ComponentTranslations {
   @Description("Confirmation query for removing a screen")
   String reallyDeleteForm(String formName);
 
-  @DefaultMessage("Warning: You are deleting a screen.\nThis operation cannot be undone.\n" +
-	  "Please type the name of the screen {0} into the box below to confirm you really want to do this.")
+  @DefaultMessage("You are about to delete a whole screen, and you can''t get it back.\nTo go ahead, type the screen''s name, {0}, in the box below.")
   @Description("Confirmation query for removing a screen")
   String reallyDeleteWarning(String formName);
 
@@ -219,7 +218,7 @@ public interface OdeMessages extends Messages, ComponentTranslations {
   @Description("Label of the button for switching language")
   String switchLanguageButton();
 
-  @DefaultMessage("Delete component")
+  @DefaultMessage("Delete this part?")
   @Description("Text on \"Delete component\" button")
   String deleteComponentButton();
 
@@ -1064,7 +1063,7 @@ public interface OdeMessages extends Messages, ComponentTranslations {
   @Description("ARIA label for blocks selector region landmark.")
   String blockSelectorAriaLabel();
 
-  @DefaultMessage("Built-in")
+  @DefaultMessage("Blocks")
   @Description("Label on built-in-blocks branch of block selector tree")
   String builtinBlocksLabel();
 
@@ -1108,7 +1107,7 @@ public interface OdeMessages extends Messages, ComponentTranslations {
   @Description("Label on nested branch for additional built-in blocks")
   String builtinMoreLabel();
 
-  @DefaultMessage("Any component")
+  @DefaultMessage("Any part")
   @Description("Label on any-component branch of block selector tree")
   String anyComponentLabel();
 
@@ -1165,7 +1164,7 @@ public interface OdeMessages extends Messages, ComponentTranslations {
 
   // Used in editor/EditorManager.java
 
-  @DefaultMessage("Server error: could not save one or more files. Please try again later!")
+  @DefaultMessage("Something went wrong and we could not save one or more files. Wait a moment and try again.")
   @Description("Error message reported when one or more file couldn't be saved to the server.")
   String saveErrorMultipleFiles();
 
@@ -1247,25 +1246,24 @@ public interface OdeMessages extends Messages, ComponentTranslations {
 
   // Used in editor/simple/components/MockComponent.java
 
-  @DefaultMessage("Rename Component")
+  @DefaultMessage("Rename this part")
   @Description("Title for the rename component dialog")
   String renameTitle();
 
-  @DefaultMessage("Component names can contain only letters, numbers, and underscores and " +
-      "must start with a letter")
+  @DefaultMessage("Names have to start with a letter and can only use letters, numbers and underscores (_).")
   @Description("Error message when component name contains non-alphanumeric characters besides _ " +
       "or does not start with a letter")
   String malformedComponentNameError();
 
-  @DefaultMessage("Duplicate component name!")
+  @DefaultMessage("Another part already has that name. Pick a different one.")
   @Description("Error shown when a new component name would be the same as an existing one")
   String duplicateComponentNameError();
 
-  @DefaultMessage("Component instance names cannot be the same as a component type")
+  @DefaultMessage("That name is already the name of a kind of part. Pick a different one.")
   @Description("Error shown when a new component name would be the same as a component type name")
   String sameAsComponentTypeNameError();
 
-  @DefaultMessage("Component names cannot be the same as that of a component instance")
+  @DefaultMessage("Another part already has that name. Pick a different one.")
   @Description("Error shown when a new component type would be the same as a component instance name")
   String sameAsComponentInstanceNameError();
 
@@ -1279,8 +1277,7 @@ public interface OdeMessages extends Messages, ComponentTranslations {
   @Description("Error shown when a new name is a reserved name in Yail or Java code")
   String reservedNameError();
 
-  @DefaultMessage("Deleting this component will delete all blocks associated with it in the " +
-      "Blocks Editor. Are you sure you want to delete?")
+  @DefaultMessage("This also deletes any code blocks you made for this part. Delete it?")
   @Description("Confirmation query for deleting a component")
   String reallyDeleteComponent();
 
@@ -1341,11 +1338,11 @@ public interface OdeMessages extends Messages, ComponentTranslations {
 
   // Used in editor/youngandroid/YaFormEditor.java and YaBlocksEditor.java
 
-  @DefaultMessage("Server error: could not load file. Please try again later!")
+  @DefaultMessage("Something went wrong and we could not load file. Wait a moment and try again.")
   @Description("Error message reported when a source file couldn't be loaded from the server.")
   String loadError();
 
-  @DefaultMessage("Server error: could not save file. Please try again later!")
+  @DefaultMessage("Something went wrong and we could not save file. Wait a moment and try again.")
   @Description("Error message reported when a source file couldn't be saved to the server.")
   String saveError();
 
@@ -1684,16 +1681,15 @@ public interface OdeMessages extends Messages, ComponentTranslations {
   @Description("Label to indicate the application has too many screens.")
   String formCountErrorLabel();
 
-  @DefaultMessage("Screen names can contain only letters, numbers, and underscores and must " +
-      "start with a letter")
+  @DefaultMessage("Names have to start with a letter and can only use letters, numbers and underscores (_).")
   @Description("Error message when form name contains non-alphanumeric characters besides _")
   String malformedFormNameError();
 
-  @DefaultMessage("Duplicate Screen name!")
+  @DefaultMessage("Another screen already has that name. Pick a different one.")
   @Description("Error shown when a new form name would be the same as an existing one")
   String duplicateFormNameError();
 
-  @DefaultMessage("Server error: could not add form. Please try again later!")
+  @DefaultMessage("Something went wrong and we could not add form. Wait a moment and try again.")
   @Description("Error message reported when adding a form failed on the server.")
   String addFormError();
 
@@ -1704,7 +1700,7 @@ public interface OdeMessages extends Messages, ComponentTranslations {
   @Description("Message shown in the build output panel when a build is requested.")
   String buildRequestedMessage(String projectName, String time);
 
-  @DefaultMessage("Server error: could not build target. Please try again later!")
+  @DefaultMessage("Something went wrong and we could not build target. Wait a moment and try again.")
   @Description("Error message reported when building a target failed on the server because of a " +
       "network error.")
   String buildError();
@@ -1784,7 +1780,7 @@ public interface OdeMessages extends Messages, ComponentTranslations {
   @Description("Label in front of new name in checkpoint dialog.")
   String checkpointNameLabel();
 
-  @DefaultMessage("Server error: could not copy project. Please try again later!")
+  @DefaultMessage("Something went wrong and we could not copy project. Wait a moment and try again.")
   @Description("Error message reported when copying a project failed on the server.")
   String copyProjectError();
 
@@ -1796,7 +1792,7 @@ public interface OdeMessages extends Messages, ComponentTranslations {
   @Description("Confirmation message that will be shown before deleting a file")
   String reallyDeleteFile();
 
-  @DefaultMessage("Server error: could not delete the file. Please try again later!")
+  @DefaultMessage("Something went wrong and we could not delete the file. Wait a moment and try again.")
   @Description("Error message reported when deleting a file failed on the server.")
   String deleteFileError();
 
@@ -1852,13 +1848,13 @@ public interface OdeMessages extends Messages, ComponentTranslations {
 
   // Used in explorer/project/Project.java
 
-  @DefaultMessage("Server error: could not load project. Please try again later!")
+  @DefaultMessage("Something went wrong and we could not load project. Wait a moment and try again.")
   @Description("Error message reported when a project could not be loaded from the server.")
   String projectLoadError();
 
   // Used in explorer/project/ProjectManager.java
 
-  @DefaultMessage("Server error: could not retrieve project information. Please try again later!")
+  @DefaultMessage("Something went wrong and we could not retrieve project information. Wait a moment and try again.")
   @Description("Error message reported when information about projects could not be retrieved " +
       "from the server.")
   String projectInformationRetrievalError();
@@ -1907,23 +1903,23 @@ public interface OdeMessages extends Messages, ComponentTranslations {
   @Description("Error message displayed when no project is selected")
   String noProjectSelectedForRestore();
 
-  @DefaultMessage("Are you really sure you want to delete this project: {0}")
+  @DefaultMessage("Delete {0} forever? You can''t get it back.")
   @Description("Confirmation message for selecting a single project and clicking delete")
   String confirmDeleteSingleProject(String projectName);
 
   //moving single project to trash
-  @DefaultMessage("Are you really sure you want to move this project to trash: {0}")
+  @DefaultMessage("Move {0} to the Trash?")
   @Description("Confirmation message for selecting a single project and clicking trash")
   String confirmMoveToTrashSingleProject(String projectName);
 
-  @DefaultMessage("Are you really sure you want to delete these projects: {0}?")
+  @DefaultMessage("Delete these projects forever? {0}")
   @Description("Confirmation message for selecting multiple projects and clicking delete")
   String confirmDeleteManyProjects(String projectNames);
 
-  @DefaultMessage("Are you sure you want to move these items to trash? {0}")
+  @DefaultMessage("Move these to the Trash? {0}")
   @Description("Confirmation message for selecting multiple projects and clicking trash")
   String confirmMoveToTrash(String projectNames);
-  @DefaultMessage("Are you sure you want to delete these items permanently? {0}")
+  @DefaultMessage("Delete these forever? You can''t get them back. {0}")
   @Description("Confirmation message for selecting multiple projects in trash and clicking delete")
   String confirmDeleteForever(String projectNames);
 
@@ -1935,15 +1931,15 @@ public interface OdeMessages extends Messages, ComponentTranslations {
   @Description("Information on selected folders for delete/trash confirmation")
   String confirmTrashDeleteFolders(String folderNames);
 
-  @DefaultMessage("Server error: could not delete project. Please try again later!")
+  @DefaultMessage("Something went wrong and we could not delete project. Wait a moment and try again.")
   @Description("Error message reported when deleting a project failed on the server.")
   String deleteProjectError();
 
-  @DefaultMessage("Server error: could not restore project. Please try again later!")
+  @DefaultMessage("Something went wrong and we could not restore project. Wait a moment and try again.")
   @Description("Error message reported when restoring a project failed on the server.")
   String restoreProjectError();
 
-  @DefaultMessage("Server error: could not move project to trash. Please try again later!")
+  @DefaultMessage("Something went wrong and we could not move project to trash. Wait a moment and try again.")
   @Description("Error message reported when moving the project to trash failed on the server.")
   String moveToTrashProjectError();
 
@@ -2009,11 +2005,11 @@ public interface OdeMessages extends Messages, ComponentTranslations {
   // Used in settings/CommonSettings.java, settings/project/ProjectSettings.java, and
   // settings/user/UserSettings.java
 
-  @DefaultMessage("Server error: could not load settings. Please try again later!")
+  @DefaultMessage("Something went wrong and we could not load settings. Wait a moment and try again.")
   @Description("Error message reported when the settings couldn't be loaded from the server.")
   String settingsLoadError();
 
-  @DefaultMessage("Server error: could not save settings. Please try again later!")
+  @DefaultMessage("Something went wrong and we could not save settings. Wait a moment and try again.")
   @Description("Error message reported when the settings couldn't be saved to the server.")
   String settingsSaveError();
 
@@ -2053,19 +2049,19 @@ public interface OdeMessages extends Messages, ComponentTranslations {
 
   // Used in widgets/properties/FloatPropertyEditor.java
 
-  @DefaultMessage("{0} is not a legal number")
+  @DefaultMessage("\"{0}\" is not a number. Type a number like 14 or 2.5.")
   @Description("Error shown after validation of float failed.")
   String notAFloat(String nonNumericText);
 
   // Used in widgets/properties/IntegerPropertyEditor.java
 
-  @DefaultMessage("{0} is not a legal integer")
+  @DefaultMessage("\"{0}\" is not a whole number. Type a number like 14.")
   @Description("Error shown after validation of integer failed.")
   String notAnInteger(String nonNumericText);
 
   // Used in widgets/properties/TextPropertyEditor.java
 
-  @DefaultMessage("Malformed input!")
+  @DefaultMessage("That doesn''t look right. Check what you typed.")
   @Description("Error shown after validation of input text failed.")
   String malformedInputError();
 
@@ -2095,11 +2091,11 @@ public interface OdeMessages extends Messages, ComponentTranslations {
 
   // Used in wizards/FileUploadWizard.java
 
-  @DefaultMessage("Upload File...")
+  @DefaultMessage("Add a file")
   @Description("Caption for file upload wizard.")
   String fileUploadWizardCaption();
 
-  @DefaultMessage("Error: Malformed Filename")
+  @DefaultMessage("File names can only use letters, numbers, dots, dashes and underscores. Rename the file and try again.")
   @Description("Error message when file name contains characters that would require URL encoding.")
   String malformedFilenameTitle();
 
@@ -2108,7 +2104,7 @@ public interface OdeMessages extends Messages, ComponentTranslations {
   @Description("Error message when file name contains characters that would require URL encoding.")
   String malformedFilename();
 
-  @DefaultMessage("Error: Bad Filename Size")
+  @DefaultMessage("That file name is too long or too short. Rename the file and try again.")
   @Description("Error message when filenames are 0 or 101+ characters long")
   String filenameBadSizeTitle();
 
@@ -2120,15 +2116,15 @@ public interface OdeMessages extends Messages, ComponentTranslations {
   @Description("Message displayed when an asset is uploaded.")
   String fileUploadingMessage(String filename);
 
-  @DefaultMessage("Server error: could not upload file. Please try again later!")
+  @DefaultMessage("Something went wrong and we could not upload file. Wait a moment and try again.")
   @Description("Error message reported when a file couldn't be uploaded to the server.")
   String fileUploadError();
 
-  @DefaultMessage("Error: could not upload file because it is too large")
+  @DefaultMessage("That file is too big to add. Try a smaller one.")
   @Description("Error message reported when a file couldn't be uploaded because of its size.")
   String fileTooLargeError();
 
-  @DefaultMessage("Error: No File Selected")
+  @DefaultMessage("Choose a file first.")
   @Description("Error message reported when a file was not selected.")
   String noFileSelectedTitle();
 
@@ -2136,7 +2132,7 @@ public interface OdeMessages extends Messages, ComponentTranslations {
   @Description("Error message reported when a file was not selected.")
   String noFileSelected();
 
-  @DefaultMessage("Error: Cannot upload .aia file as media asset")
+  @DefaultMessage("That is a whole project file, not a picture or sound. Use Import on the projects page instead.")
   @Description("Error message when user tries to upload aia file as media asset")
   String aiaMediaAssetTitle();
 
@@ -2163,7 +2159,7 @@ public interface OdeMessages extends Messages, ComponentTranslations {
   @Description("Caption for keystore upload wizard.")
   String keystoreUploadWizardCaption();
 
-  @DefaultMessage("Server error: could not upload keystore. Please try again later!")
+  @DefaultMessage("Something went wrong and we could not upload keystore. Wait a moment and try again.")
   @Description("Error message reported when the keystore couldn't be uploaded to the server.")
   String keystoreUploadError();
 
@@ -2173,7 +2169,7 @@ public interface OdeMessages extends Messages, ComponentTranslations {
 
   // Used in wizards/NewProjectWizard.java
 
-  @DefaultMessage("Server error: could not create project. Please try again later!")
+  @DefaultMessage("Something went wrong and we could not create project. Wait a moment and try again.")
   @Description("Error message reported when the project couldn't be created on the server.")
   String createProjectError();
 
@@ -2214,15 +2210,15 @@ public interface OdeMessages extends Messages, ComponentTranslations {
   @Description("Title for New Project Name DialogBox on Success.")
   String successfulTitleFormat();
 
-  @DefaultMessage("Project Name {0} is invalid")
+  @DefaultMessage("\"{0}\" can''t be used as a name")
   @Description("Title for New Project Name DialogBox on Invalid Format Error.")
   String invalidTitleFormatError(String projectName);
 
-  @DefaultMessage("The Name {0} is Reserved")
+  @DefaultMessage("\"{0}\" can''t be used as a name")
   @Description("Title for New Project Name DialogBox on Reserved Name Error.")
   String reservedTitleFormatError(String projectName);
 
-  @DefaultMessage("Project Name {0} exists")
+  @DefaultMessage("You already have a project called {0}")
   @Description("Title for New Project Name DialogBox on Duplicate Name Error.")
   String duplicateTitleFormatError(String projectName);
 
@@ -2460,7 +2456,7 @@ public interface OdeMessages extends Messages, ComponentTranslations {
   @Description("Error message reported when the gallery trying to set project gallery id")
   String gallerySetProjectIdError();
 
-  @DefaultMessage("Server error: could not upload project. Please try again later!")
+  @DefaultMessage("Something went wrong and we could not upload project. Wait a moment and try again.")
   @Description("Error message reported when a project couldn't be uploaded to the server.")
   String projectUploadError();
 
@@ -2485,39 +2481,38 @@ public interface OdeMessages extends Messages, ComponentTranslations {
 
   // Used in wizards/youngandroid/NewYoungAndroidProjectWizard.java
 
-  @DefaultMessage("Create new AppVenture project")
+  @DefaultMessage("Name your new app")
   @Description("Caption for the wizard to create a new Young Android project")
   String newYoungAndroidProjectWizardCaption();
 
-  @DefaultMessage("Project name:")
+  @DefaultMessage("App name:")
   @Description("Label for the project name input text box")
   String projectNameLabel();
 
   // Used in youngandroid/TextValidators.java
 
-  @DefaultMessage("Project names must start with a letter and can contain only letters, " +
-      "numbers, and underscores")
+  @DefaultMessage("Names have to start with a letter and can only use letters, numbers and underscores (_).")
   @Description("Error message when project name does not start with a letter or contains a " +
       "character that is not a letter, number, or underscore.")
   String malformedProjectNameError();
 
-  @DefaultMessage("{0} already exists. You cannot create another project with the same name.")
+  @DefaultMessage("You already have a project called {0}. Pick a different name.")
   @Description("Error shown when a new project name would be the same as an existing one")
   String duplicateProjectNameError(String projectName);
 
-  @DefaultMessage("{0} already exists in your Trash. You cannot create another project with the same name.")
+  @DefaultMessage("A project called {0} is in your Trash. Pick a different name.")
   @Description("Error shown when a new project name would be the same as an existing one")
   String duplicateTrashProjectNameError(String projectName);
 
-  @DefaultMessage("Project names cannot contain spaces")
+  @DefaultMessage("Names can''t have spaces. Try MyCoolApp or My_Cool_App.")
   @Description("Error shown when user types space into project name.")
   String whitespaceProjectNameError();
 
-  @DefaultMessage("Project names must begin with a letter")
+  @DefaultMessage("Names have to start with a letter.")
   @Description("Error shown when user does not type letter as first character in project name.")
   String firstCharProjectNameError();
 
-  @DefaultMessage("Invalid character. Project names can only contain letters, numbers, and underscores")
+  @DefaultMessage("Names can only use letters, numbers and underscores (_).")
   @Description("Error shown when user types invalid character into project name.")
   String invalidCharProjectNameError();
 
@@ -5169,8 +5164,8 @@ public interface OdeMessages extends Messages, ComponentTranslations {
   @Description("")
   String bashWarningDialogText();
 
-  @DefaultMessage("<p><font color=red>WARNING:</font> A second App " +
-                "Inventor session has been opened for this account. You may choose to " +
+  @DefaultMessage("<p><font color=red>WARNING:</font> A second " +
+                "AppVenture session has been opened for this account. You may choose to " +
                 "continue with both sessions, but working with AppVenture from more " +
                 "than one session simultaneously can cause blocks to be lost in ways " +
                 "that cannot be recovered from the AppVenture server.</p><p>" +

@@ -1873,7 +1873,8 @@ public class Ode implements EntryPoint {
       }
       if (!templateLoadingFlag && !newGalleryLoadingFlag) {
         ErrorReporter.hide();  // hide the "Please choose a project" message
-        createNoProjectsDialog(true);
+        // AppVenture: no tutorials pop-up; the project page itself says
+        // "Make your first app" (see static/appquest/shell.js).
       }
       return null;
     });

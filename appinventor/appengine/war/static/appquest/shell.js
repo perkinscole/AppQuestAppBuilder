@@ -207,6 +207,7 @@
       qa('.ode-PropertyCategory', panel).forEach(function (c) {
         c.classList.toggle('aq-empty', !q('.ode-PropertyRow:not(.aq-rare)', c));
       });
+      nameProps(panel);
     }
     if (!column.aqWatched) {
       column.aqWatched = true;
@@ -344,6 +345,109 @@
     drawShared();
   }
 
+  // ---- code: block groups as big coloured buttons -------------------------
+  function setUpBlocks(v) {
+    if (v !== 'code') { return; }
+    qa('.aq-col-tree .gwt-Tree .gwt-TreeItem').forEach(function (item) {
+      var img = q('img', item);
+      var m = img && /^(.*) blocks$/.exec(img.alt || '');
+      var leaf = item.parentNode.tagName === 'DIV';
+      var row = leaf ? item.parentNode : item.closest('table');
+      if (!row) { return; }
+      var kind = m ? 'blk' : (img ? 'part' : 'head');
+      if (row.getAttribute('data-aq-row') !== kind) { row.setAttribute('data-aq-row', kind); }
+      if (m && row.getAttribute('data-aq-blk') !== m[1]) { row.setAttribute('data-aq-blk', m[1]); }
+    });
+  }
+
+  // ---- settings: plain-word names ------------------------------------------
+  var NAMES = { FontBold: 'Bold text', FontSize: 'Text size', FontItalic: 'Italic text',
+    AlignHorizontal: 'Line up across', AlignVertical: 'Line up down', Picture: 'Picture',
+    ElementsFromString: 'List items', HomeUrl: 'Web address', Url: 'Web address',
+    TimerInterval: 'Timer interval', TimerEnabled: 'Timer on', Enabled: 'Turned on',
+    Visible: 'Showing', TextAlignment: 'Text alignment' };
+  function plainName(name) {
+    if (NAMES[name]) { return NAMES[name]; }
+    var words = name.replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2').split(' ');
+    return words.map(function (w, i) { return i && !/^[A-Z]+$/.test(w) ? w.toLowerCase() : w; }).join(' ');
+  }
+  function nameProps(panel) {
+    qa('.ode-PropertyLabel', panel).forEach(function (label) {
+      var m = /^prop-label-([A-Za-z0-9_]+?)-/.exec(label.id || '');
+      if (!m) { return; }
+      var nice = plainName(m[1]);
+      if (label.textContent === m[1] && nice !== m[1]) {
+        label.textContent = nice;
+        label.title = 'In code this is called ' + m[1];
+      }
+    });
+  }
+
+  // ---- pop-up boxes: which button is the main one ---------------------------
+  var QUIET = /^(cancel|no|close|dismiss|not now|keep it|back)$/i;
+  var DANGER = /^(delete|delete forever|remove|discard|yes, delete)/i;
+  function setUpDialogs() {
+    qa('.ode-DialogBox, .gwt-DialogBox').forEach(function (box) {
+      var buttons = qa('button, .gwt-Button', box).filter(function (b) { return !b.closest('.aq-keep'); });
+      if (!buttons.length || box.aqButtons === buttons.length) { return; }
+      box.aqButtons = buttons.length;
+      box.classList.add('aq-dialog');
+      var rows = [];
+      buttons.forEach(function (b) {
+        var t = (b.textContent || '').trim();
+        b.classList.toggle('aq-btn-quiet', QUIET.test(t));
+        b.classList.toggle('aq-btn-danger', DANGER.test(t));
+        var row = b.parentNode;
+        while (row && row !== box && row.tagName !== 'TR' && !/ode-DialogButtons|buttonRow/.test(row.className || '')) {
+          row = row.parentNode;
+        }
+        var inside = row && row !== box && !!row.closest('.dialogContent, .uploadDialogContent');
+        if (inside && rows.indexOf(row) < 0) { rows.push(row); }
+      });
+      rows.forEach(function (row) {
+        if (qa('button, .gwt-Button', row).length > 1) { row.classList.add('aq-btn-row'); }
+      });
+    });
+  }
+  new MutationObserver(function () { setTimeout(setUpDialogs, 0); })
+    .observe(document.body, { childList: true });
+
+  // ---- my projects: nothing made yet ---------------------------------------
+  var emptyFor = 0;
+  function setUpEmpty(v) {
+    var box = document.getElementById('aq-empty');
+    var list = q('.ode-ProjectRowList');
+    var fresh = q('.ode-Project-FlexColumn .aq-new');
+    var none = v === 'projects' && list && fresh && fresh.offsetParent !== null &&
+      !q('[data-aq-pid], .ode-ProjectRow, .ode-FolderRow', list) && shared !== null && !shared.length;
+    emptyFor = none ? emptyFor + 1 : 0;
+    if (emptyFor < 2) {
+      if (box) { box.remove(); }
+      root.classList.remove('aq-no-projects');
+      return;
+    }
+    root.classList.add('aq-no-projects');
+    if (!box) {
+      box = make('div', { id: 'aq-empty' });
+      box.appendChild(make('img', { src: '/static/appquest/thumb.svg', alt: '' }));
+      box.appendChild(make('h2', {}, 'Make your first app'));
+      box.appendChild(make('p', {}, 'Every app starts as an empty phone screen. Give yours a name and start adding parts.'));
+      var go = make('button', { type: 'button' }, 'Start a new app');
+      go.addEventListener('click', function () {
+        var b = q('.ode-Project-FlexColumn .aq-new');
+        if (!b) { return; }
+        // the editor's own buttons only act on a full press, not a bare click
+        ['mouseover', 'mousedown', 'mouseup'].forEach(function (type) {
+          b.dispatchEvent(new MouseEvent(type, { bubbles: true, cancelable: true, view: window, button: 0 }));
+        });
+      });
+      box.appendChild(go);
+    }
+    // beside the toolbar, which spans the page, so the card can sit in the middle
+    var host = fresh.closest('.ya-Toolbar').parentNode;
+    if (box.parentNode !== host) { host.appendChild(box); }
+  }
+
   // ---- keep it applied -----------------------------------------------------
   function apply() {
     var v = view();
@@ -354,7 +458,7 @@
       // let the blocks workspace and the phone measure the new layout
       setTimeout(function () { window.dispatchEvent(new Event('resize')); }, 60);
     }
-    try { setUpTheme(); setUpHeader(v); setUpTabs(); setUpPalette(); setUpProps(v); setUpShared(v); }
+    try { setUpTheme(); setUpHeader(v); setUpTabs(); setUpPalette(); setUpProps(v); setUpBlocks(v); setUpShared(v); setUpEmpty(v); setUpDialogs(); }
     catch (e) { if (window.console) { console.warn('AppVenture layout', e); } }
   }
   AQ.viewChanged = function () { setTimeout(apply, 0); setTimeout(apply, 250); };
