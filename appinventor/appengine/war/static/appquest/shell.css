@@ -64,7 +64,7 @@ html body .aq-header .aq-step:hover {
   margin: 0;
   top: 0;
   opacity: 1;
-  font-weight: 800;
+  font-weight: 700;
   font-size: 15px;
   min-height: 0;
   display: flex;
@@ -82,7 +82,7 @@ html body .aq-header .aq-step::before {
   background: #7f63f5;
   color: #fff;
   font-size: 13px;
-  font-weight: 800;
+  font-weight: 700;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -189,7 +189,7 @@ html[data-aq-view="code"] body .ode-TopPanel .ode-TopPanelButton i { color: var(
   border-radius: 10px;
   background: var(--aq-note);
   color: var(--aq-text);
-  font-weight: 800;
+  font-weight: 700;
   text-decoration: none;
 }
 html[data-aq-view="projects"] .aq-menu-link, html[data-aq-view="other"] .aq-menu-link { display: none; }
@@ -280,7 +280,7 @@ html[data-aq-view="design"] body .ode-PaletteCategoryHeader::before {
 html[data-aq-view="design"] body .ode-PaletteCategoryHeader > *:not(.ode-PaletteCategoryText) { display: none; }
 html[data-aq-view="design"] body .ode-PaletteCategoryText {
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.15;
   padding: 0;
   overflow-wrap: anywhere;
@@ -349,7 +349,7 @@ html[data-aq-view="design"] body .ode-SimplePaletteItem:hover { filter: brightne
 html[data-aq-view="design"] body .ode-SimplePaletteItem-Selected { outline: 3px solid var(--aq-primary); background-color: var(--face) !important; }
 html[data-aq-view="design"] body .ode-SimplePaletteItem-icon { width: 26px; height: 26px; }
 html[data-aq-view="design"] body .ode-SimplePaletteItem-caption {
-  font-weight: 800;
+  font-weight: 700;
   font-size: 12.5px;
   line-height: 1.15;
   color: inherit;
@@ -396,7 +396,7 @@ html[data-aq-view="design"] #aq-tabs {
   border: 0;
   border-radius: 10px 10px 0 0;
   padding: 9px 0;
-  font: 800 14.5px Nunito, sans-serif;
+  font: 700 14.5px Inter, sans-serif;
   background: transparent;
   color: var(--aq-muted);
   cursor: pointer;
@@ -427,7 +427,7 @@ html body .ode-PropertiesComponentName {
   background: transparent;
 }
 html body .ode-PropertiesPanel { padding: 0 6px 10px; }
-html body .ode-PropertyLabel { font-weight: 800; color: var(--aq-text); }
+html body .ode-PropertyLabel { font-weight: 700; color: var(--aq-text); }
 html body .ode-PropertyRow { padding: 6px 8px; }
 html[data-aq-view="design"]:not(.aq-all-props) body .ode-PropertyRow.aq-rare,
 html[data-aq-view="design"]:not(.aq-all-props) body .ode-PropertyCategory.aq-empty { display: none; }
@@ -438,7 +438,7 @@ html[data-aq-view="design"]:not(.aq-all-props) body .ode-PropertyCategoryContent
   background: var(--aq-note);
   border-radius: 14px;
   padding: 12px;
-  font: 800 14.5px Nunito, sans-serif;
+  font: 700 14.5px Inter, sans-serif;
   color: var(--aq-text);
 }
 #aq-props-extra .aq-do button {
@@ -448,7 +448,7 @@ html[data-aq-view="design"]:not(.aq-all-props) body .ode-PropertyCategoryContent
   border: 0;
   border-radius: 11px;
   padding: 9px;
-  font: 800 14.5px Nunito, sans-serif;
+  font: 700 14.5px Inter, sans-serif;
   background: var(--aq-accent);
   color: var(--aq-ink);
   box-shadow: 0 4px 0 var(--aq-accent-edge);
@@ -461,7 +461,7 @@ html[data-aq-view="design"]:not(.aq-all-props) body .ode-PropertyCategoryContent
   border: 0;
   border-radius: 11px;
   padding: 9px;
-  font: 800 14.5px Nunito, sans-serif;
+  font: 700 14.5px Inter, sans-serif;
   background: var(--aq-soft);
   color: var(--aq-link);
   cursor: pointer;
@@ -523,8 +523,8 @@ html[data-aq-view="projects"] body .ode-ProjectTable > .ode-ProjectRowList > div
 html[data-aq-view="projects"] body .ode-ProjectTable > .ode-ProjectRowList > div:nth-child(4n+4)::before { background-color: #ffe9ee; }
 html[data-aq-view="projects"] body .ode-ProjectRowList > div > .ode-ProjectCheckBox { position: absolute; top: 10px; left: 10px; padding: 0; background: var(--aq-surface); border-radius: 7px; padding: 3px 4px 1px; }
 html[data-aq-view="projects"] body .ode-ProjectRowList > div > .ode-ProjectNameFocusPanel { padding: 0 14px; }
-html[data-aq-view="projects"] body .ode-ProjectRowList > div .ode-ProjectNameLabel { font-size: 17px; font-weight: 800; height: auto; white-space: normal; overflow-wrap: anywhere; width: auto; }
-html[data-aq-view="projects"] body .ode-ProjectRowList > div > .ode-ProjectFieldLabel { width: auto; height: auto; padding: 0 14px; font-size: 13px; font-weight: 600; color: var(--aq-muted); }
+html[data-aq-view="projects"] body .ode-ProjectRowList > div .ode-ProjectNameLabel { font-size: 17px; font-weight: 700; height: auto; white-space: normal; overflow-wrap: anywhere; width: auto; }
+html[data-aq-view="projects"] body .ode-ProjectRowList > div > .ode-ProjectFieldLabel { width: auto; height: auto; padding: 0 14px; font-size: 13px; font-weight: 500; color: var(--aq-muted); }
 html[data-aq-view="projects"] body .ode-ProjectRowList > div > .ode-ProjectFieldLabel:nth-of-type(2) { display: none; }
 html[data-aq-view="projects"] body .ode-ProjectRowList > div > .ode-ProjectFieldLabel:nth-of-type(3)::before { content: 'Edited\00a0'; }
 
@@ -664,20 +664,20 @@ html[data-aq-view="projects"] #aq-shared { display: block; margin-top: 34px; }
 }
 .aq-shared-wrap:nth-child(3n+2) .aq-thumb { background-color: #fff0c7; }
 .aq-shared-wrap:nth-child(3n+3) .aq-thumb { background-color: #ffe9ee; }
-.aq-shared-card .aq-name { padding: 0 14px; font-size: 17px; font-weight: 800; overflow-wrap: anywhere; }
-.aq-shared-card .aq-by { padding: 0 14px; font-size: 13px; font-weight: 600; color: var(--aq-muted); }
+.aq-shared-card .aq-name { padding: 0 14px; font-size: 17px; font-weight: 700; overflow-wrap: anywhere; }
+.aq-shared-card .aq-by { padding: 0 14px; font-size: 13px; font-weight: 500; color: var(--aq-muted); }
 .aq-shared-card .aq-foot { display: flex; align-items: center; gap: 8px; padding: 8px 14px 0; }
 .aq-shared-card .aq-open {
   flex: 1;
   text-align: center;
   border-radius: 10px;
   padding: 7px;
-  font-weight: 800;
+  font-weight: 700;
   background: var(--aq-primary);
   color: #fff;
   box-shadow: 0 3px 0 var(--aq-primary-edge);
 }
-.aq-shared-card .aq-badge { border-radius: 8px; padding: 5px 10px; font-size: 13px; font-weight: 800; background: var(--aq-soft); color: var(--aq-text); }
+.aq-shared-card .aq-badge { border-radius: 8px; padding: 5px 10px; font-size: 13px; font-weight: 700; background: var(--aq-soft); color: var(--aq-text); }
 .aq-shared-card .aq-badge.aq-edit { background: #d6f5f5; color: #07595b; }
 /* the project page scrolls as one, so the shared section follows the list */
 html[data-aq-view="projects"] body .ode-Box-projectlist { overflow: auto; }
@@ -703,7 +703,7 @@ html[data-aq-view="projects"] body .ode-Box-projectlist .ode-ProjectTable {
   background: #dff7e6;
   color: #135c2c;
   font-size: 13px;
-  font-weight: 800;
+  font-weight: 700;
 }
 .aq-shared-card .aq-here::before {
   content: '';
@@ -748,8 +748,8 @@ html[data-aq-view="projects"] body .ode-Box-projectlist .ode-ProjectTable {
   background: var(--aq-veil);
   box-sizing: border-box;
 }
-.aq-confirm p { flex: 1 1 100%; margin: 0 0 4px; font-size: 14px; font-weight: 700; color: var(--aq-text); text-align: center; }
-.aq-confirm button { border: 0; border-radius: 10px; padding: 8px 16px; font: 800 14px Nunito, sans-serif; cursor: pointer; }
+.aq-confirm p { flex: 1 1 100%; margin: 0 0 4px; font-size: 14px; font-weight: 600; color: var(--aq-text); text-align: center; }
+.aq-confirm button { border: 0; border-radius: 10px; padding: 8px 16px; font: 700 14px Inter, sans-serif; cursor: pointer; }
 .aq-confirm .aq-no { background: var(--aq-soft); color: var(--aq-text); }
 .aq-confirm .aq-yes { background: #e23d5c; color: #fff; box-shadow: 0 3px 0 #a11d3c; }
 
@@ -860,7 +860,7 @@ html[data-aq-view="projects"] body .ode-ProjectHeaderRow { padding-left: 4px; }
 html body .ode-TopPanelButton, html body .ode-TopPanelButton *,
 html body .ode-ProjectListButton, html body .ode-ProjectListButton .html-face,
 html body .ode-TextButton, html body .ode-TextButton .html-face,
-html body .ode-ContextMenuItem, html body .ya-ProjectName { font-family: "Nunito", Helvetica, Arial, sans-serif; }
+html body .ode-ContextMenuItem, html body .ya-ProjectName { font-family: "Inter", Helvetica, Arial, sans-serif; }
 html body .ode-TopPanelButton .material-icons, html body .ode-ProjectListButton .material-icons,
 html body .ode-TextButton .material-icons, html body .ode-TopPanelButton i { font-family: 'Material Icons'; }
 html body .aq-header .ya-ProjectName, html body .ode-Project-FlexColumn > .ya-Toolbar .ya-ProjectName { font-family: var(--aq-display); }
@@ -884,7 +884,7 @@ html[data-aq-view="code"] body .aq-col-tree [data-aq-row="part"] .gwt-TreeItem {
   padding: 9px 12px;
   border-radius: 12px;
   font-size: 15px;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 20px;
 }
 html[data-aq-view="code"] body .aq-col-tree [data-aq-row] .gwt-TreeItem img {
@@ -933,7 +933,7 @@ html[data-aq-view="code"] body .aq-col-tree table[data-aq-row="head"] { margin: 
 html[data-aq-view="code"] body .aq-col-tree table[data-aq-row="head"]:first-child { margin-top: 0; }
 html[data-aq-view="code"] body .aq-col-tree [data-aq-row="head"] .gwt-TreeItem {
   font-size: 12.5px;
-  font-weight: 900;
+  font-weight: 700;
   letter-spacing: .08em;
   text-transform: uppercase;
   color: var(--aq-muted);
@@ -952,7 +952,7 @@ html body .aq-dialog .dialogContent table { border-spacing: 0; }
 html body .aq-dialog .dialogContent td { padding: 5px 0; vertical-align: middle; }
 html body .aq-dialog .dialogContent td + td { padding-left: 14px; }
 html body .aq-dialog .gwt-Label,
-html body .aq-dialog label { font-weight: 800; font-size: 14.5px; color: var(--aq-text); }
+html body .aq-dialog label { font-weight: 700; font-size: 14.5px; color: var(--aq-text); }
 html body .aq-dialog input[type="text"],
 html body .aq-dialog input[type="password"],
 html body .aq-dialog input.gwt-TextBox {
@@ -960,7 +960,7 @@ html body .aq-dialog input.gwt-TextBox {
   min-width: 190px;
   height: 40px;
   padding: 0 12px;
-  font: 700 15px Nunito, sans-serif;
+  font: 600 15px Inter, sans-serif;
   border-radius: 10px;
 }
 html body .aq-dialog input.gwt-FileUpload {
@@ -970,7 +970,7 @@ html body .aq-dialog input.gwt-FileUpload {
   border: 2px dashed var(--aq-card-edge);
   border-radius: 12px;
   background: var(--aq-soft);
-  font: 700 14px Nunito, sans-serif;
+  font: 600 14px Inter, sans-serif;
   color: var(--aq-text);
 }
 html body .aq-dialog input.gwt-FileUpload::file-selector-button {
@@ -980,7 +980,7 @@ html body .aq-dialog input.gwt-FileUpload::file-selector-button {
   border-radius: 9px;
   background: var(--aq-primary);
   color: #fff;
-  font: 800 14px Nunito, sans-serif;
+  font: 700 14px Inter, sans-serif;
   cursor: pointer;
 }
 html body .aq-dialog .ode-ChoicePropertyEditor {
@@ -991,7 +991,7 @@ html body .aq-dialog .ode-ChoicePropertyEditor {
   border: 2px solid var(--aq-card-edge);
   border-radius: 10px;
   background: var(--aq-surface);
-  font-weight: 700;
+  font-weight: 600;
   box-sizing: border-box;
 }
 /* buttons: quiet one first, the main one last, both at the right */
@@ -1044,7 +1044,7 @@ html body .aq-col-props textarea.ode-PropertyEditor {
   width: 100% !important;
   min-height: 38px;
   padding: 0 12px;
-  font: 700 14.5px Nunito, sans-serif;
+  font: 600 14.5px Inter, sans-serif;
   border-radius: 10px;
   cursor: text;
 }
@@ -1060,7 +1060,7 @@ html body .aq-col-props .ode-ChoicePropertyEditor {
   border-radius: 10px;
   background: var(--aq-surface);
   color: var(--aq-text);
-  font: 700 14.5px Nunito, sans-serif;
+  font: 600 14.5px Inter, sans-serif;
   cursor: pointer;
 }
 html body .aq-col-props .ode-ChoicePropertyEditor { padding-left: 12px; }
@@ -1130,12 +1130,12 @@ html[data-aq-view="design"] body .ode-SimpleFormDesignerToolbar select.gwt-ListB
   border-radius: 9px;
   background-color: var(--aq-surface);
   color: var(--aq-text);
-  font: 700 13.5px Nunito, sans-serif;
+  font: 600 13.5px Inter, sans-serif;
   cursor: pointer;
 }
 html[data-aq-view="design"] body .ode-SimpleFormDesignerToolbar .material-icons,
 html[data-aq-view="design"] body .ode-SimpleFormDesignerToolbar [class*="material"] { color: var(--aq-muted); font-size: 20px; }
-html[data-aq-view="design"] body .ode-SimpleFormDesignerToolbar .gwt-CheckBox { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 13.5px; color: var(--aq-text); }
+html[data-aq-view="design"] body .ode-SimpleFormDesignerToolbar .gwt-CheckBox { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 13.5px; color: var(--aq-text); }
 
 /* ==== My projects: nothing made yet ====================================== */
 #aq-empty {
@@ -1150,7 +1150,7 @@ html[data-aq-view="design"] body .ode-SimpleFormDesignerToolbar .gwt-CheckBox { 
 }
 #aq-empty img { width: 150px; height: auto; border-radius: 16px; background: var(--aq-primary-tint); }
 #aq-empty h2 { margin: 16px 0 6px; font-family: var(--aq-display); font-weight: 400; font-size: 30px; }
-#aq-empty p { margin: 0 auto 20px; max-width: 34ch; font-size: 16px; font-weight: 600; color: var(--aq-muted); }
+#aq-empty p { margin: 0 auto 20px; max-width: 34ch; font-size: 16px; font-weight: 500; color: var(--aq-muted); }
 #aq-empty button {
   min-height: 52px;
   padding: 0 28px;
@@ -1158,7 +1158,7 @@ html[data-aq-view="design"] body .ode-SimpleFormDesignerToolbar .gwt-CheckBox { 
   border-radius: 14px;
   background: var(--aq-accent);
   color: var(--aq-ink);
-  font: 900 18px Nunito, sans-serif;
+  font: 700 18px Inter, sans-serif;
   box-shadow: 0 5px 0 var(--aq-accent-edge);
   cursor: pointer;
 }
@@ -1181,7 +1181,7 @@ html[data-aq-view="code"] body .aq-col-tree .gwt-Tree:focus { outline: none !imp
 html body .aq-dialog > div > table { width: 100%; }
 html body .aq-dialog .dialogContent > .ode-VerticalLayout,
 html body .aq-dialog .dialogContent > table { width: 100% !important; box-sizing: border-box; }
-html body .aq-dialog .dialogContent .gwt-HTML { font-size: 15px; line-height: 1.45; font-weight: 600; color: var(--aq-text); }
+html body .aq-dialog .dialogContent .gwt-HTML { font-size: 15px; line-height: 1.45; font-weight: 500; color: var(--aq-text); }
 html body .aq-dialog .aq-btn-row,
 html body .aq-dialog .ode-DialogButtons,
 html body .aq-dialog .buttonRow { width: 100% !important; box-sizing: border-box; }

@@ -2,7 +2,7 @@
    thick coloured bottom edge and a pastel fill; this layer flattens that so
    the page reads as a few clear regions: one dark header, white panels with
    hairlines, one accent colour, and amber kept for the single main action. */
-:root { --aq-display: "Nunito", sans-serif; --aq-bar: #2b2550; --aq-bar-btn: #443c78; --aq-bar-btn-hover: #554b92; }
+:root { --aq-display: "Inter", sans-serif; --aq-bar: #2b2550; --aq-bar-btn: #443c78; --aq-bar-btn-hover: #554b92; }
 html.aq-dark { --aq-bar: #1a1630; --aq-bar-btn: #3a3266; --aq-bar-btn-hover: #4a4180; }
 
 /* headings: the same typeface as everything else, just heavier */
@@ -11,7 +11,7 @@ html:root body .ode-PropertiesComponentName,
 html:root body .ode-DialogBox .Caption, html:root body .gwt-DialogBox .Caption,
 html:root body .ode-DialogBox .Caption *, html:root body .gwt-DialogBox .Caption *,
 html:root body .ode-headerTitle, html:root body .ode-tutorialsTitle,
-html:root #aq-shared h2, html:root #aq-empty h2 { font-family: var(--aq-display); font-weight: 900; letter-spacing: 0; }
+html:root #aq-shared h2, html:root #aq-empty h2 { font-family: var(--aq-display); font-weight: 700; letter-spacing: 0; }
 
 /* ---- every button: flat, one radius ---- */
 html:root body .ode-ProjectListButton,
@@ -50,7 +50,7 @@ html:root body .ode-TopPanel {
 }
 html:root body .aq-header { padding: 8px 14px; }
 html:root[data-aq-view="projects"] body .ode-TopPanel { margin-bottom: 14px; }
-html:root body .aq-header .ya-ProjectName { font-size: 17px; font-weight: 800; }
+html:root body .aq-header .ya-ProjectName { font-size: 17px; font-weight: 700; }
 html:root body .aq-header .ode-ProjectListButton,
 html:root #aq-menu-btn,
 html:root body .aq-header #aq-share {
@@ -98,7 +98,7 @@ html:root[data-aq-view="design"] body .ode-SimplePaletteItem:hover { border-colo
 html:root[data-aq-view="design"] body .ode-SimplePaletteItem-Selected { outline: 0; border-color: var(--aq-primary); background-color: var(--aq-primary-tint) !important; }
 html:root[data-aq-view="design"] body .ode-SimplePaletteItem .material-icons,
 html:root[data-aq-view="design"] body .ode-SimplePaletteItem-icon { color: var(--aq-link); }
-html:root[data-aq-view="design"] body .ode-SimplePaletteItem-caption { color: var(--aq-text); font-weight: 700; }
+html:root[data-aq-view="design"] body .ode-SimplePaletteItem-caption { color: var(--aq-text); font-weight: 600; }
 /* the group you have open: tinted, not filled */
 html:root[data-aq-view="design"] body .ode-PaletteCategory.aq-open > .ode-PaletteCategoryHeader {
   background: var(--aq-primary-tint);
@@ -113,7 +113,7 @@ html:root[data-aq-view="design"] #aq-tabs { padding: 0; gap: 0; border-left: 1px
 html:root #aq-tabs button { border-radius: 0; padding: 13px 0 10px; border-bottom: 3px solid transparent; background: transparent; }
 html:root #aq-tabs button[aria-selected="true"] { background: transparent; border-bottom-color: var(--aq-primary); color: var(--aq-text); }
 html:root body .ode-PropertiesComponentName { font-size: 17px; }
-html:root body .aq-col-props .ode-PropertyLabel { font-size: 13px; font-weight: 700; color: var(--aq-muted); }
+html:root body .aq-col-props .ode-PropertyLabel { font-size: 13px; font-weight: 600; color: var(--aq-muted); }
 html:root body .aq-col-props .ode-PropertyRow { padding: 6px 8px 8px; }
 html:root body .aq-col-props input.ode-PropertyEditor[type="text"],
 html:root body .aq-col-props .ode-PropertyEditor input[type="text"],
@@ -160,8 +160,8 @@ html:root body .ode-DialogBox .Caption *, html:root body .gwt-DialogBox .Caption
 html:root body .aq-dialog .Caption { padding: 18px 22px 2px; font-size: 19px; }
 html:root body .aq-dialog .dialogContent { padding-top: 12px; }
 html:root body .gwt-MenuBar-vertical, html:root body .ode-ContextMenu { box-shadow: 0 10px 30px rgba(29, 25, 54, .25); border-radius: 11px; }
-html:root body .ode-Project-FlexColumn > .ya-Toolbar .ya-ProjectName { font-weight: 900 !important; }
-html:root body .aq-header .ya-ProjectName { font-weight: 800 !important; }
+html:root body .ode-Project-FlexColumn > .ya-Toolbar .ya-ProjectName { font-weight: 700 !important; }
+html:root body .aq-header .ya-ProjectName { font-weight: 700 !important; }
 /* toolbar buttons that can't be used yet: plainly greyed out */
 html:root body .ode-Project-FlexColumn > .ya-Toolbar .ode-ProjectListButton[class*="-disabled"] {
   background: var(--aq-surface) !important;
@@ -170,3 +170,48 @@ html:root body .ode-Project-FlexColumn > .ya-Toolbar .ode-ProjectListButton[clas
   opacity: .55;
 }
 html:root body .ode-Project-FlexColumn > .ya-Toolbar .ode-ProjectListButton[class*="-disabled"] * { color: var(--aq-muted) !important; }
+
+/* ==== less on screen at once ============================================ */
+/* parts: the everyday groups, the rest behind "More" */
+html:root[data-aq-view="design"]:not(.aq-more-cats) body .ode-PaletteCategory.aq-extra { display: none; }
+#aq-more-cats {
+  grid-column: 1;
+  margin: 8px 7px 3px;
+  padding: 8px 2px;
+  border: 0;
+  border-top: 1px solid var(--aq-line);
+  background: transparent;
+  color: var(--aq-muted);
+  font: 600 12px Inter, sans-serif;
+  cursor: pointer;
+}
+#aq-more-cats:hover { color: var(--aq-link); }
+#aq-more-cats:focus-visible { outline: 3px solid var(--aq-primary); outline-offset: -3px; }
+/* part tiles: quieter outline, a little more air */
+html:root[data-aq-view="design"] body .ode-SimplePaletteItem,
+html:root[data-aq-view="design"] body .ode-SimplePaletteItem[data-aq-hue] { border-width: 1px; }
+html:root[data-aq-view="design"] body .ode-SimplePaletteItem-caption { font-weight: 500; font-size: 12px; }
+html:root[data-aq-view="design"] body .ode-PaletteCategoryText { font-weight: 600; }
+/* settings: help marks only when you point at a row */
+html:root body .aq-col-props .ode-PropertyHelpWidget { opacity: 0; }
+html:root body .aq-col-props .ode-PropertyRow:hover .ode-PropertyHelpWidget,
+html:root body .aq-col-props .ode-PropertyRow:focus-within .ode-PropertyHelpWidget { opacity: .6; }
+html:root body .aq-col-props input.ode-PropertyEditor[type="text"],
+html:root body .aq-col-props .ode-PropertyEditor input[type="text"],
+html:root body .aq-col-props textarea.ode-PropertyEditor,
+html:root body .aq-col-props .ode-ColorChoicePropertyEditor,
+html:root body .aq-col-props .ode-ChoicePropertyEditor { border-width: 1px; font-weight: 500; }
+/* phone preview: just the screen size; the Android-version picker is not needed day to day */
+html:root[data-aq-view="design"] body .ode-SimpleFormDesignerToolbar { background: transparent; border: 0; padding: 0; }
+html:root[data-aq-view="design"] body .ode-SimpleFormDesignerToolbar select.gwt-ListBox ~ * { display: none !important; }
+html:root[data-aq-view="design"] body .ode-SimpleFormDesignerToolbar > *:not(select):has(~ select.gwt-ListBox),
+html:root[data-aq-view="design"] body .ode-SimpleFormDesignerToolbar .material-icons { display: none !important; }
+html:root[data-aq-view="design"] body .ode-SimpleFormDesignerToolbar select.gwt-ListBox { background-color: var(--aq-surface); border: 1px solid var(--aq-line); }
+/* the editor has no footer; the terms link lives on the projects page */
+html:root[data-aq-view="design"] body .ode-StatusPanel,
+html:root[data-aq-view="code"] body .ode-StatusPanel { display: none; }
+/* header: project name and screen picker read as text, not as more buttons */
+html:root body .aq-header .ode-ProjectListButton { font-weight: 600; }
+html:root body .aq-header .aq-step { font-weight: 600; }
+html:root body, html:root body .gwt-Label, html:root body .gwt-HTML { letter-spacing: -0.005em; }
+html:root body { font-weight: 500; }

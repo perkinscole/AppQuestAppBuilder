@@ -1,9 +1,9 @@
 /* AppQuest look for the editor. Loaded after App Inventor's own styles and
    layered on top of them, so upstream stylesheets stay untouched. */
 @font-face {
-  font-family: "Nunito";
-  src: url("nunito.woff2") format("woff2");
-  font-weight: 200 1000;
+  font-family: "Inter";
+  src: url("inter.woff2") format("woff2");
+  font-weight: 100 900;
   font-display: swap;
 }
 @font-face {
@@ -33,7 +33,7 @@
   --aq-card-edge: #dcd5fa;
   --aq-note: #fff6dc;
   --aq-veil: rgba(255, 255, 255, .97);
-  --aq-display: "Titan One", "Nunito", sans-serif;
+  --aq-display: "Titan One", "Inter", sans-serif;
 }
 
 html.aq-dark {
@@ -54,10 +54,10 @@ html.aq-dark {
 html body, html body .gwt-Label, html body .gwt-HTML, html body input, html body select,
 html body textarea, html body button, html body .gwt-MenuItem, html body .gwt-TreeItem,
 html body .ode-ProjectFieldLabel, html body .ode-ProjectHeaderLabel {
-  font-family: "Nunito", Poppins, Helvetica, Arial, sans-serif;
+  font-family: "Inter", Poppins, Helvetica, Arial, sans-serif;
 }
-html body .dyslexic * { font-family: OpenDyslexic, "Nunito", sans-serif; }
-html body { font-weight: 600; }
+html body .dyslexic * { font-family: OpenDyslexic, "Inter", sans-serif; }
+html body { font-weight: 500; }
 
 /* ---- top bar ---- */
 html body .ode-TopPanel {
@@ -76,7 +76,7 @@ html body .ode-TopPanel .ActionDropDown-Default,
 html body .ode-TopPanel .ActionDropDown-Options {
   background-color: rgba(255, 255, 255, .16);
   color: #fff;
-  font-weight: 800;
+  font-weight: 700;
   border: 0;
   border-radius: 10px;
   padding: 6px 12px;
@@ -98,7 +98,7 @@ html body .ode-tutorialButton {
   background-color: var(--aq-primary);
   background-image: none;
   color: #fff;
-  font-weight: 800;
+  font-weight: 700;
   border: 0;
   border-radius: 10px;
   padding: 6px 14px;
@@ -153,23 +153,23 @@ html body .ode-ProjectListButton[title*="elete"] {
 }
 /* toolbar drop-downs outside the top bar */
 html body .ActionDropDown-Default,
-html body .ActionDropDown-Options { border-radius: 10px; font-weight: 800; }
+html body .ActionDropDown-Options { border-radius: 10px; font-weight: 700; }
 
 /* ---- project list ---- */
 html body .ode-ProjectTable { border: 3px solid var(--aq-primary-tint); border-radius: 14px; }
-html body .ode-ProjectHeaderRow { border-bottom: 3px solid var(--aq-primary-tint); font-weight: 800; }
-html body .ode-ProjectRowUnHighlighted { height: 38px; font-weight: 700; }
+html body .ode-ProjectHeaderRow { border-bottom: 3px solid var(--aq-primary-tint); font-weight: 700; }
+html body .ode-ProjectRowUnHighlighted { height: 38px; font-weight: 600; }
 html body .ode-ProjectRowHighlighted { background-color: var(--aq-primary-tint) !important; }
-html body .ode-ProjectNameLabel { font-weight: 800; }
+html body .ode-ProjectNameLabel { font-weight: 700; }
 
 /* ---- designer ---- */
 html body .ode-Box-header-caption,
-html body .ode-Box-header-caption-highlighted { font-weight: 800; }
+html body .ode-Box-header-caption-highlighted { font-weight: 700; }
 html body .gwt-TabBar .gwt-TabBarItem {
   background-color: var(--aq-primary-tint);
   border: 0;
   border-radius: 10px 10px 0 0;
-  font-weight: 800;
+  font-weight: 700;
 }
 html body .gwt-TabBar .gwt-TabBarItem-selected { background-color: var(--aq-teal); color: #fff; border: 0; }
 html body .ode-SimpleMockForm-selected,
@@ -204,7 +204,7 @@ html body input[type=text], html body input[type=password], html body .gwt-TextB
 html body .ode-LabeledTextBox input {
   border: 2px solid #dcd5fa;
   border-radius: 8px;
-  font-weight: 700;
+  font-weight: 600;
 }
 html body input[type=text]:focus, html body .gwt-TextBox:focus { outline: none; border-color: var(--aq-primary); }
 
@@ -224,9 +224,9 @@ html body .gwt-PopupPanel:has(.ode-ContextMenu) {
   padding: 0;
 }
 html body .ode-ContextMenu { padding: 5px; background: #fff; }
-html body .ode-ContextMenuItem { font-weight: 700; border-radius: 8px; padding: 6px 12px; }
+html body .ode-ContextMenuItem { font-weight: 600; border-radius: 8px; padding: 6px 12px; }
 html body .ode-ContextMenuItem-selected { background: var(--aq-primary); color: #fff; }
-html body .gwt-MenuBar .gwt-MenuItem { font-weight: 700; }
+html body .gwt-MenuBar .gwt-MenuItem { font-weight: 600; }
 html body .gwt-MenuBar .gwt-MenuItem-selected { background: var(--aq-primary); color: #fff; }
 
 @media (prefers-reduced-motion: reduce) {

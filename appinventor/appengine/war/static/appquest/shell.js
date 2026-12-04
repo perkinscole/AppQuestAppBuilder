@@ -25,6 +25,7 @@
       'VerticalArrangement', 'VerticalScrollArrangement'],
     violet: ['Button', 'Label', 'ImageSprite', 'TabArrangement']
   };
+  var CORE = ['User Interface', 'Layout', 'Media', 'Drawing and Animation', 'Sensors', 'Extension'];
   var CYCLE = ['violet', 'teal', 'amber', 'pink'];
   var hueOf = {};
   Object.keys(HUES).forEach(function (h) { HUES[h].forEach(function (n) { hueOf[n] = h; }); });
@@ -181,6 +182,25 @@
       var wrap = item.parentNode, i = Array.prototype.indexOf.call(wrap.parentNode.children, wrap);
       item.setAttribute('data-aq-hue', hueOf[name] || CYCLE[Math.max(i, 0) % CYCLE.length]);
     });
+    // the groups a class uses most come first; the rest wait behind "More"
+    var panel = cats[0].parentNode, extras = 0;
+    cats.forEach(function (cat) {
+      var extra = CORE.indexOf(cat.getAttribute('data-aq-cat')) < 0;
+      cat.classList.toggle('aq-extra', extra);
+      if (extra) { extras++; }
+    });
+    var more = document.getElementById('aq-more-cats');
+    if (!more && extras) {
+      more = make('button', { id: 'aq-more-cats', type: 'button', 'aria-expanded': 'false' }, 'More');
+      more.addEventListener('click', function () {
+        var on = root.classList.toggle('aq-more-cats');
+        more.textContent = on ? 'Less' : 'More';
+        more.setAttribute('aria-expanded', String(on));
+        var open = q('.ode-PaletteCategory.aq-open');
+        if (!on && open && open.classList.contains('aq-extra')) { openCategory(cats[0]); }
+      });
+    }
+    if (more && more.parentNode !== panel) { panel.appendChild(more); }
     if (!q('.ode-PaletteCategory.aq-open')) {
       var first = cats.filter(function (c) { return c.offsetParent !== null || c.firstElementChild; })[0];
       if (first) { openCategory(first); }
